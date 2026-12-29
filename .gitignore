@@ -1,4 +1,5 @@
 node_modules/
 dist/
+pdf-sources/print-assets/
 .DS_Store
 *.log

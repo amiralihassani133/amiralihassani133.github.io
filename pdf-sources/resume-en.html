@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amirali Hassani — Senior Graphic Designer & Digital Product Visual CV</title>
+  <style>
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-latin-400.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF}
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-latin-700.woff2') format('woff2');font-weight:700 900;unicode-range:U+0000-00FF}
+    @page{size:A4;margin:0}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#e8eae5;color:#111514;font-family:Vazirmatn,'Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:8.8pt;line-height:1.52}
+    .page{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;background:#f7f7f4;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+
+    .cv-hero{display:flex;justify-content:space-between;align-items:center;gap:8mm;padding:9mm 14mm 7.5mm;background:#0b1014;color:#f2f4f0}
+    .cv-kicker{color:#a8ce38;font-size:7.2pt;font-weight:700;letter-spacing:.08em}
+    .cv-hero h1{margin:1mm 0 0;font-size:22pt;font-weight:900;line-height:1.15;letter-spacing:-.02em}
+    .cv-role{margin-top:1mm;color:#c9d2cc;font-size:9pt;font-weight:700}
+    .cv-contact{display:flex;flex-wrap:wrap;gap:1.2mm 4.5mm;margin-top:3mm;color:#d6ddd8;font-size:7.5pt}
+    .cv-contact a{color:inherit;text-decoration:none}
+    .cv-contact b{color:#d9ff52}
+    .avatar{width:23mm;height:23mm;flex:none;border-radius:50%;border:2px solid #d9ff5244;background:#161d19;object-fit:contain}
+
+    .pillars{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #d5dbd2;background:#eef1ea}
+    .pillar{padding:2.8mm 3.6mm;border-right:1px solid #d5dbd2}
+    .pillar:last-child{border-right:0}
+    .pillar strong{display:block;color:#111514;font-size:7.9pt;font-weight:900}
+    .pillar span{display:block;margin-top:.4mm;color:#546057;font-size:6.8pt}
+
+    .page-body{display:flex;flex-direction:column;flex:1;padding:5.8mm 14mm 6mm}
+    .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.2mm;padding-bottom:1.1mm;border-bottom:1.5px solid #161d19;font-size:9.6pt;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+    .sec-title span{color:#526900;font-size:7pt;font-weight:700;text-transform:none;letter-spacing:0}
+
+    .summary-text{margin:0 0 4.2mm;color:#2f3933;font-size:8pt;line-height:1.58}
+
+    .timeline{display:grid;gap:3.2mm;padding-left:3.5mm;border-left:1.5px solid #c5cec0;margin-bottom:4.2mm}
+    .job{position:relative;padding-left:2.4mm}
+    .job::before{content:'';position:absolute;left:-4.9mm;top:1.5mm;width:2.3mm;height:2.3mm;border-radius:50%;background:#111514;border:1.5px solid #d9ff52}
+    .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+    .job-head h3{margin:0;font-size:8.8pt;font-weight:900}
+    .job-head h3 strong{color:#415604;font-size:8.1pt}
+    .job-head time{color:#556258;font-size:7.1pt;font-weight:700;white-space:nowrap}
+    .job ul{margin:1.1mm 0 0;padding:0 0 0 4mm;color:#38443d;font-size:7.6pt;line-height:1.52}
+    .job li+li{margin-top:.55mm}
+
+    .p1-ai-strip{margin:0 0 3.2mm;padding:2.2mm 3mm;border:1px solid #d1d8cc;border-radius:2.4mm;background:#eef1ea}
+    .p1-ai-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5mm}
+    .p1-ai-head strong{font-size:8pt;font-weight:900;color:#111514;letter-spacing:.03em;text-transform:uppercase}
+    .p1-ai-head span{font-size:6.6pt;font-weight:700;color:#526900}
+    .p1-ai-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4mm}
+    .p1-ai-item{display:flex;align-items:center;gap:1.4mm;padding:1.15mm 1.7mm;border:1px solid #d1d8cc;border-radius:1.7mm;background:#fff}
+    .p1-ai-item svg{width:3.2mm;height:3.2mm;flex:none;color:#415604}
+    .p1-ai-item b{display:block;font-size:6.7pt;font-weight:700;color:#111514;line-height:1.15}
+    .p1-ai-item small{display:block;font-size:5.4pt;color:#556258;line-height:1.15}
+
+    .workflow-block{margin-top:auto}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+    .process-card{padding:2.5mm 2.8mm;border:1px solid #d1d8cc;border-radius:2.4mm;background:#fff}
+    .process-card b{display:block;color:#526900;font-size:8pt;font-weight:900}
+    .process-card h4{margin:.5mm 0 .8mm;font-size:7.7pt;font-weight:900}
+    .process-card p{margin:0;color:#505c53;font-size:6.8pt;line-height:1.45}
+
+    .cv-footer{display:flex;justify-content:space-between;align-items:center;padding:2.6mm 14mm 3.8mm;border-top:1px solid #d5dbd2;color:#5a665d;font-size:7.1pt}
+    .cv-footer a{color:#354a02;font-weight:700;text-decoration:none}
+
+    /* Page 2 */
+    .p2-head{display:flex;justify-content:space-between;align-items:center;padding:6.2mm 14mm 4.6mm;border-bottom:2px solid #111514;background:#fff}
+    .p2-head h1{margin:0;font-size:13.2pt;font-weight:900;letter-spacing:-.01em}
+    .p2-head span{color:#526900;font-size:7.6pt;font-weight:700}
+
+    .visual-projects{display:grid;gap:2mm;margin-bottom:3.6mm}
+    .vp-card{display:grid;grid-template-columns:18mm 1fr;gap:2.8mm;align-items:center;padding:1.8mm 2.5mm;border:1px solid #d2d9cd;border-radius:2.4mm;background:#fff}
+    .vp-thumb{width:18mm;height:14mm;overflow:hidden;border-radius:1.5mm;background:#0e1211;display:flex;align-items:center;justify-content:center}
+    .vp-thumb img{width:100%;height:100%;object-fit:contain}
+    .vp-top{display:flex;justify-content:space-between;align-items:center;gap:2.5mm}
+    .vp-top h3{margin:0;font-size:8.3pt;font-weight:900}
+    .vp-badges{display:flex;align-items:center;gap:1.6mm}
+    .vp-badge{padding:.3mm 1.8mm;border-radius:999px;background:#e6efc8;color:#344808;font-size:6.2pt;font-weight:700;white-space:nowrap}
+    .vp-badge.muted{background:#e7eae4;color:#4a554c}
+    .vp-link{color:#415604;font-size:6.6pt;font-weight:700}
+    .vp-card p{margin:.7mm 0 0;color:#414d45;font-size:7.1pt;line-height:1.48}
+
+    .ai-showcase{padding:2.6mm 3.2mm;margin-bottom:3.6mm;border-radius:2.6mm;background:#0b1014;color:#f2f4f0}
+    .ai-showcase-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.8mm}
+    .ai-showcase-head strong{color:#d9ff52;font-size:8pt;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+    .ai-showcase-head span{color:#a8b2ac;font-size:6.6pt}
+    .ai-icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5mm}
+    .ai-pill{display:flex;align-items:center;gap:1.5mm;padding:1.3mm 1.9mm;border:1px solid #ffffff1c;border-radius:1.7mm;background:#141a1d}
+    .ai-pill svg{width:3.5mm;height:3.5mm;flex:none;color:#d9ff52}
+    .ai-pill b{display:block;color:#f2f4f0;font-size:6.9pt;font-weight:700;line-height:1.15}
+    .ai-pill small{display:block;color:#97a29b;font-size:5.5pt;line-height:1.15}
+
+    .p2-cols{display:grid;grid-template-columns:1.08fr .92fr;gap:6.5mm;flex:1}
+    .comp-block{margin-bottom:2.6mm}
+    .comp-block h3{margin:0 0 .7mm;font-size:8.1pt;font-weight:900}
+    .comp-block p{margin:0;color:#414d45;font-size:7.1pt;line-height:1.5}
+    .boundary{margin-top:1.1mm;padding:1.2mm 2mm;border-left:2px solid #8fb527;background:#eef2e6;color:#37443a;font-size:6.7pt}
+    .chip-row{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:1.1mm}
+    .chip{padding:.65mm 1.9mm;border:1px solid #cad2c4;border-radius:999px;background:#fff;color:#18201a;font-size:6.6pt;font-weight:700}
+
+    .edu-entry{padding:1.4mm 0;border-bottom:1px solid #d9dfd5}
+    .edu-entry:last-child{border-bottom:0}
+    .edu-entry-top{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
+    .edu-entry-top strong{font-size:7.8pt;font-weight:900}
+    .edu-entry-top small{color:#526900;font-size:6.6pt;font-weight:700;white-space:nowrap}
+    .edu-entry p{margin:.35mm 0 0;color:#4d5950;font-size:7pt}
+
+    .cta-bar{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:2.3mm 3.6mm;border-radius:2.3mm;background:#0b1014;color:#f2f4f0;font-size:7.3pt}
+    .cta-bar a{color:#d9ff52;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <article class="page">
+    <header class="cv-hero">
+      <div>
+        <div class="cv-kicker">ART DIRECTION · VISUAL SYSTEMS · DIGITAL PRODUCT DESIGN · AI WORKFLOWS</div>
+        <h1>Amirali Hassani</h1>
+        <div class="cv-role">Senior Graphic Designer | Brand Identity, Multi-Format Campaigns &amp; Digital Media</div>
+        <div class="cv-contact">
+          <a href="mailto:amiralihassani69@gmail.com">amiralihassani69@gmail.com</a>
+          <a href="tel:+989397971164">+98 939 797 1164</a>
+          <span>Tehran, Iran</span>
+          <a href="https://www.linkedin.com/in/amirali-hassani-14981a341/">LinkedIn ↗</a>
+          <a href="https://t.me/amirali_ha79">Telegram ↗</a>
+          <a href="https://amiralihassani133.github.io"><b>Portfolio: amiralihassani133.github.io ↗</b></a>
+        </div>
+      </div>
+      <img class="avatar" src="../public/amirali-portrait-cutout.webp" alt="Amirali Hassani">
+    </header>
+
+    <div class="pillars">
+      <div class="pillar"><strong>~8 Years Experience</strong><span>Brand, Campaigns &amp; Print</span></div>
+      <div class="pillar"><strong>Identity &amp; Key Visuals</strong><span>Multi-Format Campaign Systems</span></div>
+      <div class="pillar"><strong>AI + Art Direction</strong><span>ChatGPT · Claude · Gemini · Midjourney</span></div>
+      <div class="pillar"><strong>Digital &amp; Print Craft</strong><span>Prepress QC to RTL Products</span></div>
+    </div>
+
+    <div class="page-body">
+      <h2 class="sec-title">Professional Summary <span>Profile</span></h2>
+      <p class="summary-text">Senior Graphic Designer with ~8 years of hands-on experience in visual identity systems, campaign art direction, multi-format digital advertising, editorial/print production, and short-form motion. Combines rigorous typography, grid discipline, and prepress/digital QC with structured mastery across generative and agentic AI tools — including <strong>ChatGPT, Claude, Gemini, Antigravity, Grok, Midjourney, Nano Banana, Seedance, Runway, and Kling</strong> — paired with final human refinement in Adobe Creative Cloud.</p>
+
+      <h2 class="sec-title">Professional Experience <span>2018 — Present</span></h2>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-head">
+            <h3>Graphic Designer <strong>· Karafs (Health &amp; Wellness Technology)</strong></h3>
+            <time>Feb 2025 – Present · Tehran</time>
+          </div>
+          <ul>
+            <li>Develop campaign key visuals, social content systems, and educational carousels anchored in brand guidelines, typography, and clear visual hierarchy.</li>
+            <li>Build and adapt multi-format digital advertising assets for Google Ads, store banners, and social placements across channels.</li>
+            <li>Direct and produce visual content, 9 app store banners, and short-form motion pieces for Luna (women's health app).</li>
+            <li>Owned concept direction, 5-act story art, and mobile-first WebView UX flow for the Legend of Yalda's Treasure (Karafs Yalda 1405) interactive campaign.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Freelance Graphic Designer <strong>· Independent Brand &amp; Client Projects</strong></h3>
+            <time>Apr 2022 – Present · Remote</time>
+          </div>
+          <ul>
+            <li>Deliver brand identities, logos, packaging concepts, print collateral, and digital campaign assets across multiple industries.</li>
+            <li>Translate business briefs into production-ready visual systems with strict grid consistency and Prepress/Digital QC.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Graphic Designer <strong>· Ketab Amir (Publishing)</strong></h3>
+            <time>Oct 2018 – Apr 2022 · Tehran</time>
+          </div>
+          <ul>
+            <li>Designed book covers, posters, editorial layouts, and web/social promotional visuals with strong Persian &amp; Latin typographic discipline.</li>
+            <li>Executed technical prepress preparation, color verification, and final quality control for print and digital distribution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="p1-ai-strip" aria-label="AI Tools and Models Overview">
+        <div class="p1-ai-head">
+          <strong>AI Toolchain &amp; Generative Models</strong>
+          <span>10 Specialized Models + Final Adobe Refinement</span>
+        </div>
+        <div class="p1-ai-grid">
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.65A4.5 4.5 0 0 1 20.5 11a4.5 4.5 0 0 1-1.9 5.95A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.1-2.65A4.5 4.5 0 0 1 3.5 13a4.5 4.5 0 0 1 1.9-5.95A4.5 4.5 0 0 1 12 3Z"/><polygon points="12 8.5 15 10.25 15 13.75 12 15.5 9 13.75 9 10.25"/></svg><div><b>ChatGPT</b><small>GPT Models</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg><div><b>Claude</b><small>Anthropic</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C12 7.5 16.5 12 22 12c-5.5 0-10 4.5-10 10 0-5.5-4.5-10-10-10 5.5 0 10-4.5 10-10Z"/></svg><div><b>Gemini</b><small>Google AI</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 12 4l8 15"/><path d="M7.5 14h9"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Antigravity</b><small>Agentic IDE</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m7 17 10-10"/><path d="M15 9.5V15h-5.5"/></svg><div><b>Grok</b><small>xAI Models</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 5-9 8-12 1.5 4 4.5 7 8 10"/><path d="M3 19.5c4-1 13-1 18 0"/><path d="M12 5v11"/></svg><div><b>Midjourney</b><small>Image Gen</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17c5 1 10.5-3 12-10-1.5 1-3 1.5-4.5 1.5-1.5 4.5-4.5 6.5-7.5 8.5Z"/><path d="M18 7l1.5-2"/></svg><div><b>Nano Banana</b><small>Gemini Image</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14c1.5-3 3.5-3 5 0s3.5 3 5 0"/></svg><div><b>Seedance</b><small>Video Gen</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg><div><b>Runway</b><small>Gen Video</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v16"/><path d="M18 5 9.5 12 18 19"/><circle cx="18" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Kling</b><small>Video Motion</small></div></div>
+        </div>
+      </section>
+
+      <div class="workflow-block">
+        <h2 class="sec-title">Creative &amp; Production Workflow <span>Human Art Direction + AI</span></h2>
+        <div class="process-grid">
+          <div class="process-card"><b>01</b><h4>Brief &amp; Direction</h4><p>Audience analysis, moodboarding, and art direction alignment.</p></div>
+          <div class="process-card"><b>02</b><h4>AI Concepting</h4><p>Rapid exploration across LLM, image, and video AI models.</p></div>
+          <div class="process-card"><b>03</b><h4>Hands-On Craft</h4><p>Composition, lighting, grid, and RTL typography in Adobe tools.</p></div>
+          <div class="process-card"><b>04</b><h4>Production QC</h4><p>Brand consistency and prepress/digital asset delivery.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cv-footer">
+      <span>Amirali Hassani · Visual ATS Resume (Page 1 of 2)</span>
+      <a href="https://amiralihassani133.github.io">Explore Live Portfolio ↗</a>
+    </footer>
+  </article>
+
+  <!-- Page 2 -->
+  <article class="page">
+    <header class="p2-head">
+      <div><h1>Selected Products, Campaigns &amp; AI Tool Stack</h1></div>
+      <span>Amirali Hassani · 2026</span>
+    </header>
+
+    <div class="page-body">
+      <div class="visual-projects">
+        <div class="vp-card">
+          <div class="vp-thumb"><img src="../public/work/yalda-key-visual.webp" alt="Legend of Yalda's Treasure"></div>
+          <div>
+            <div class="vp-top">
+              <h3>Legend of Yalda's Treasure — Karafs 1405 Campaign</h3>
+              <div class="vp-badges"><span class="vp-badge">13,054 Unique Users · Nov–Dec 2026</span><span class="vp-link">yalda.karafsapp.com</span></div>
+            </div>
+            <p>End-to-end gamified referral &amp; daily-return WebView app: directed a 5-act mythic story, layered pomegranate mechanics, OTP-to-profile flow, ×2 referral odds, and 13-partner marketplace (6,726 reward codes claimed).</p>
+          </div>
+        </div>
+
+        <div class="vp-card">
+          <div class="vp-thumb"><img src="../public/work/rhythm-banner-01.webp" alt="Rhythm Android App"></div>
+          <div>
+            <div class="vp-top">
+              <h3>Rhythm — Persian RTL Habit &amp; Focus Android App</h3>
+              <div class="vp-badges"><span class="vp-badge">Published on Cafe Bazaar · Active Subscribers</span><span class="vp-link">rhythmapp.ir</span></div>
+            </div>
+            <p>Independent Persian RTL productivity app featuring AI task creation, habits, focus timer, and stats; created Brandbook v1.0, Ritmo mascot, UI screens, 10 store banners, and 4 product motion videos.</p>
+          </div>
+        </div>
+
+        <div class="vp-card">
+          <div class="vp-thumb"><img src="../public/work/karafs-ads-one.webp" alt="Karafs & Luna"></div>
+          <div>
+            <div class="vp-top">
+              <h3>Karafs &amp; Luna — Multi-Format Ads, Content &amp; Motion</h3>
+              <div class="vp-badges"><span class="vp-badge muted">Professional Work</span></div>
+            </div>
+            <p>Google Ads AI feature series, challenge identities (Khodtekooni / Body Shock), educational infographics, 9 Luna store showcase banners, and short-form motion reels.</p>
+          </div>
+        </div>
+
+        <div class="vp-card">
+          <div class="vp-thumb"><img src="../public/work/brand-reval-logo.webp" alt="amiranbook.ir & Branding"></div>
+          <div>
+            <div class="vp-top">
+              <h3>amiranbook.ir &amp; Independent Branding / Print</h3>
+              <div class="vp-badges"><span class="vp-badge muted">WordPress MVP &amp; Identity</span></div>
+            </div>
+            <p>Built functional WordPress storefront MVP for specialist medical/academic textbooks (pending payment gateway), alongside logos, packaging, and editorial print systems.</p>
+          </div>
+        </div>
+
+        <div class="vp-card">
+          <div class="vp-thumb"><img src="../public/work/jagir-calendar.webp" alt="Jagir"></div>
+          <div>
+            <div class="vp-top">
+              <h3>Jagir — Persian RTL Calendar &amp; Room Booking</h3>
+              <div class="vp-badges"><span class="vp-badge muted">Concept · On Hold</span></div>
+            </div>
+            <p>Early SaaS UI concept for Jalali calendar scheduling, meeting room availability, and utilization reporting dashboards in RTL.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Tools Showcase with Icons -->
+      <section class="ai-showcase" aria-label="AI Tools and Models">
+        <div class="ai-showcase-head">
+          <strong>Generative &amp; Agentic AI Mastery</strong>
+          <span>LLMs · Agentic Prototyping · Image Models · Video Motion</span>
+        </div>
+        <div class="ai-icon-grid">
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.65A4.5 4.5 0 0 1 20.5 11a4.5 4.5 0 0 1-1.9 5.95A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.1-2.65A4.5 4.5 0 0 1 3.5 13a4.5 4.5 0 0 1 1.9-5.95A4.5 4.5 0 0 1 12 3Z"/><polygon points="12 8.5 15 10.25 15 13.75 12 15.5 9 13.75 9 10.25"/></svg>
+            <div><b>ChatGPT</b><small>GPT Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+            <div><b>Claude</b><small>Anthropic Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C12 7.5 16.5 12 22 12c-5.5 0-10 4.5-10 10 0-5.5-4.5-10-10-10 5.5 0 10-4.5 10-10Z"/></svg>
+            <div><b>Gemini</b><small>Google Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 12 4l8 15"/><path d="M7.5 14h9"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <div><b>Antigravity</b><small>Agentic IDE</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m7 17 10-10"/><path d="M15 9.5V15h-5.5"/></svg>
+            <div><b>Grok</b><small>xAI Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 5-9 8-12 1.5 4 4.5 7 8 10"/><path d="M3 19.5c4-1 13-1 18 0"/><path d="M12 5v11"/></svg>
+            <div><b>Midjourney</b><small>Image Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17c5 1 10.5-3 12-10-1.5 1-3 1.5-4.5 1.5-1.5 4.5-4.5 6.5-7.5 8.5Z"/><path d="M18 7l1.5-2"/></svg>
+            <div><b>Nano Banana</b><small>Gemini Image</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14c1.5-3 3.5-3 5 0s3.5 3 5 0"/></svg>
+            <div><b>Seedance</b><small>Video Gen</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg>
+            <div><b>Runway</b><small>Gen Video</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v16"/><path d="M18 5 9.5 12 18 19"/><circle cx="18" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <div><b>Kling</b><small>Video Motion</small></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="p2-cols">
+        <div>
+          <h2 class="sec-title">Core Competencies <span>Skills</span></h2>
+          <div class="comp-block">
+            <h3>Art Direction &amp; Graphic Design</h3>
+            <p>Visual Identity &amp; Brand Systems · Campaign Key Visuals · Multi-Format Google Ads · Typography &amp; Grid Systems · Editorial &amp; Print Design · Prepress QC · Short-Form Motion &amp; Video Editing</p>
+          </div>
+          <div class="comp-block">
+            <h3>Digital Product &amp; Web</h3>
+            <p>Interactive Digital Product UI · Persian / RTL Flows · AI-Assisted Prototyping (Antigravity) · WordPress Storefronts</p>
+            <div class="boundary">Scope Note: Technical focus is on visual design, product prototyping, and WordPress implementation — not formal software engineering.</div>
+          </div>
+          <div class="comp-block" style="margin-bottom:0">
+            <h3>Design Software</h3>
+            <div class="chip-row">
+              <span class="chip">Adobe Photoshop</span><span class="chip">Adobe Illustrator</span><span class="chip">After Effects</span><span class="chip">Premiere Pro</span><span class="chip">WordPress</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-title">Education <span>Academic</span></h2>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>M.Sc. in Technology Management</strong><small>2026 – Present</small></div>
+            <p>Technology-Based Businesses · Islamic Azad University, Science &amp; Research Branch</p>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>B.Sc. in Information Technology</strong><small>2022 – 2024</small></div>
+            <p>Iran Informatics Higher Education Institute</p>
+          </div>
+          <div class="edu-entry" style="margin-bottom:3mm">
+            <div class="edu-entry-top"><strong>Associate Degree in IT</strong><small>2020 – 2022</small></div>
+            <p>University of Applied Science and Technology</p>
+          </div>
+
+          <h2 class="sec-title">Certificates &amp; Languages <span>Training</span></h2>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>Adobe Photoshop</strong><small>Sharif University · 2019</small></div>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>Web Design</strong><small>Sematec · 2022</small></div>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>Network+</strong><small>Sematec · 2024</small></div>
+          </div>
+          <p style="margin:2mm 0 0;color:#2f3933;font-size:7.4pt;font-weight:700">Languages: Persian (Native) · English (B1)</p>
+        </div>
+      </div>
+
+      <div class="cta-bar">
+        <span>Full visual case studies, banners &amp; playable motion reels available online:</span>
+        <a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

@@ -854,16 +854,109 @@ export const designSoftware = [
   'WordPress',
 ]
 
-export const aiTools = [
-  'ChatGPT',
-  'Gemini',
-  'Grok',
-  'Midjourney',
-  'Nano Banana',
-  'Seedance',
-  'Runway',
-  'Kling',
+export type AiToolItem = {
+  id:
+    | 'chatgpt'
+    | 'claude'
+    | 'gemini'
+    | 'antigravity'
+    | 'grok'
+    | 'midjourney'
+    | 'nanobanana'
+    | 'seedance'
+    | 'runway'
+    | 'kling'
+  name: string
+  category: 'llm' | 'image' | 'video'
+  modelNote: string
+  roleFa: string
+  roleEn: string
+}
+
+export const aiToolStack: AiToolItem[] = [
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    category: 'llm',
+    modelNote: 'GPT Models',
+    roleFa: 'ایده‌پردازی، سناریو و بازنویسی کپی',
+    roleEn: 'Ideation, scripting & copy iteration',
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    category: 'llm',
+    modelNote: 'Anthropic Models',
+    roleFa: 'ساختاردهی بریف، داستان‌سرایی و نمونه‌سازی',
+    roleEn: 'Brief architecture, storytelling & UI logic',
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    category: 'llm',
+    modelNote: 'Google Models',
+    roleFa: 'تحلیل چندرسانه‌ای، پژوهش و جریان کمپین',
+    roleEn: 'Multimodal research & campaign flow',
+  },
+  {
+    id: 'antigravity',
+    name: 'Antigravity',
+    category: 'llm',
+    modelNote: 'Agentic Workflow',
+    roleFa: 'اجرای سریع لندینگ، رابط تعاملی و مستندسازی',
+    roleEn: 'Agentic web/landing prototyping & iteration',
+  },
+  {
+    id: 'grok',
+    name: 'Grok',
+    category: 'llm',
+    modelNote: 'xAI',
+    roleFa: 'زاویه‌دید سریع و ایده‌های سوشال',
+    roleEn: 'Fast creative angles & social hooks',
+  },
+  {
+    id: 'midjourney',
+    name: 'Midjourney',
+    category: 'image',
+    modelNote: 'Image Models',
+    roleFa: 'کانسپت کارگردانی هنری، نور و فضا',
+    roleEn: 'Art direction moodboards & lighting concepts',
+  },
+  {
+    id: 'nanobanana',
+    name: 'Nano Banana',
+    category: 'image',
+    modelNote: 'Gemini Image',
+    roleFa: 'ساخت و ویرایش دقیق کاراکتر و المان صحنه',
+    roleEn: 'Character consistency & targeted image edits',
+  },
+  {
+    id: 'seedance',
+    name: 'Seedance',
+    category: 'video',
+    modelNote: 'Video Gen',
+    roleFa: 'تست حرکت و کانسپت‌های ویدیویی',
+    roleEn: 'Motion studies & video concepting',
+  },
+  {
+    id: 'runway',
+    name: 'Runway',
+    category: 'video',
+    modelNote: 'Gen Video',
+    roleFa: 'شات‌های آزمایشی و افکت‌های حرکتی',
+    roleEn: 'Experimental shots & visual motion',
+  },
+  {
+    id: 'kling',
+    name: 'Kling',
+    category: 'video',
+    modelNote: 'Video Gen',
+    roleFa: 'انیمیشن کاراکتری و ریتم سکانس',
+    roleEn: 'Character motion & sequence pacing',
+  },
 ]
+
+export const aiTools = aiToolStack.map((t) => t.name)
 
 export const experience = [
   {

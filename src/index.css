@@ -411,6 +411,39 @@ footer {
   font-size: 0.72rem;
 }
 
+/* Scroll-Driven Horizontal Ribbon */
+.scroll-ribbon {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: #0c0f0e;
+}
+
+.scroll-ribbon-track {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  width: max-content;
+  padding: 0.85rem 0;
+  will-change: transform;
+}
+
+.scroll-ribbon-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #aeb7b1;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.scroll-ribbon-track i {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--acid);
+}
+
 /* Shared Section Layout */
 .section-block {
   padding-block: clamp(4rem, 6vw, 5.8rem);
@@ -765,30 +798,122 @@ footer {
   color: #fff;
 }
 
-/* 4-Step Interactive Workflow */
-.workflow-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+/* Scroll-Driven Sticky Workflow */
+.scroll-workflow-section {
+  overflow: visible;
 }
 
-.workflow-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1.35rem;
+.scroll-workflow-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.workflow-sticky-col {
+  position: relative;
+}
+
+.workflow-sticky-inner {
+  position: sticky;
+  top: 5.2rem;
+}
+
+.workflow-sticky-inner h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 900;
+}
+
+.workflow-sticky-inner .section-lead {
+  margin-top: 0.85rem;
+}
+
+.workflow-meter {
+  margin-top: 1.8rem;
+  padding: 1.1rem;
   border: 1px solid var(--border);
-  border-radius: 1.1rem;
+  border-radius: 1rem;
+  background: var(--bg);
+}
+
+.workflow-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.76rem;
+}
+
+.workflow-meter-head span {
+  color: var(--muted);
+}
+
+.workflow-meter-head strong {
+  color: var(--acid);
+  font-weight: 900;
+}
+
+.workflow-meter-track {
+  height: 4px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #232a25;
+}
+
+.workflow-meter-track span {
+  display: block;
+  height: 100%;
+  background: var(--acid);
+  transform-origin: right center;
+}
+
+.workflow-step-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.95rem;
+}
+
+.workflow-step-pills button {
+  padding: 0.34rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.workflow-step-pills button.is-active {
+  border-color: var(--acid);
+  background: #d9ff5218;
+  color: var(--acid);
+}
+
+.workflow-cards-col {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.workflow-stage-card {
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
   background: var(--bg);
   color: var(--text);
-  text-align: right;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
 }
 
-.workflow-card.is-active,
-.workflow-card:hover {
-  border-color: #d9ff5266;
-  background: #141916;
+.workflow-stage-card.is-active {
+  border-color: #d9ff5278;
+  background: #131914;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-stage-card.is-active {
+    transform: translateX(-4px);
+  }
 }
 
 .workflow-top {
@@ -801,25 +926,132 @@ footer {
 
 .workflow-top span {
   color: var(--acid);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 900;
 }
 
 .workflow-top small {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
 }
 
-.workflow-card h3 {
-  margin-top: 0.9rem;
-  font-size: 1.04rem;
+.workflow-stage-card h3 {
+  margin-top: 0.85rem;
+  font-size: 1.22rem;
   font-weight: 900;
 }
 
-.workflow-card p {
+.workflow-stage-card p {
   margin-top: 0.55rem;
   color: #aeb7b1;
-  font-size: 0.81rem;
+  font-size: 0.86rem;
+}
+
+/* AI Spotlight Strip with Icons */
+.ai-spotlight-strip {
+  margin-bottom: 1.8rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #d9ff5233;
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(circle at 0 0, #d9ff520d, transparent 42%),
+    var(--card);
+}
+
+.ai-spotlight-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.ai-spotlight-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--acid);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.ai-spotlight-head small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.ai-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.ai-icon-card {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.ai-icon-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: #d9ff5214;
+  color: var(--acid);
+}
+
+.ai-icon-card strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ai-icon-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1.2;
+}
+
+.ai-detail-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.ai-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--bg);
+}
+
+.ai-detail-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--acid);
+  font-size: 0.78rem;
+}
+
+.ai-detail-row span {
+  color: #b7c0ba;
+  font-size: 0.75rem;
 }
 
 /* Interactive Tabbed Resume */
@@ -1626,7 +1858,13 @@ dialog.project-modal::backdrop {
   .pillar-item:nth-child(n + 3) {
     border-top: 1px solid var(--border);
   }
-  .workflow-grid {
+  .scroll-workflow-grid {
+    grid-template-columns: 1fr;
+  }
+  .workflow-sticky-inner {
+    position: static;
+  }
+  .ai-icon-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gallery-card.is-featured .gallery-stage {
@@ -1725,8 +1963,10 @@ dialog.project-modal::backdrop {
   :root {
     --gutter: 1.05rem;
   }
-  .pillars-grid,
-  .workflow-grid {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .ai-icon-grid {
     grid-template-columns: 1fr;
   }
   .pillar-item {

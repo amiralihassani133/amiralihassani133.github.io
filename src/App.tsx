@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowDownLeft,
   ArrowUpLeft,
@@ -18,10 +18,12 @@ import {
   Phone,
   Play,
   Send,
+  Sparkles,
   X,
 } from 'lucide-react'
+import { AiToolIcon } from './AiIcons'
 import {
-  aiTools,
+  aiToolStack,
   certificates,
   designSoftware,
   education,
@@ -53,10 +55,10 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 14 }}
+      initial={reduced ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.04 }}
-      transition={{ duration: 0.42, delay, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.48, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -143,14 +145,20 @@ function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -24])
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -44])
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 26])
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.35])
 
   return (
     <section className="hero" id="top" ref={heroRef}>
       <Header />
 
       <div className="hero-grid wrap">
-        <div className="hero-copy">
+        <motion.div
+          className="hero-copy"
+          style={reducedMotion ? undefined : { y: copyY, opacity: copyOpacity }}
+        >
           <Reveal>
             <p className="eyebrow">
               <span className="live-dot" /> کارگردانی هنری · سیستم‌های بصری · طراحی محصول دیجیتال
@@ -177,11 +185,14 @@ function Hero() {
               مشاهده و ذخیرهٔ PDF رزومه <Download size={16} />
             </a>
           </Reveal>
-        </div>
+        </motion.div>
 
         <div className="hero-visual">
           <div className="portrait-glow" />
-          <motion.div className="portrait-parallax" style={reducedMotion ? undefined : { y: portraitY }}>
+          <motion.div
+            className="portrait-parallax"
+            style={reducedMotion ? undefined : { y: portraitY, scale: portraitScale }}
+          >
             <div className="portrait-float">
               <motion.img
                 src="/amirali-portrait-cutout.webp"
@@ -210,6 +221,35 @@ function Hero() {
   )
 }
 
+function ScrollRibbon() {
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
+  const x = useTransform(smoothProgress, [0, 1], ['0%', '22%'])
+
+  const words = [
+    'کارگردانی هنری',
+    'کمپین و لندینگ تعاملی',
+    'هویت بصری و لوگو',
+    'ویدیو و موشن‌گرافیک',
+    'طراحی رابط RTL',
+    'تسلط بر مدل‌های هوش مصنوعی',
+  ]
+
+  return (
+    <div className="scroll-ribbon" aria-hidden="true">
+      <motion.div className="scroll-ribbon-track" style={reduced ? undefined : { x }}>
+        {[...words, ...words, ...words].map((w, i) => (
+          <span key={`${w}-${i}`}>
+            <i />
+            {w}
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  )
+}
+
 function getMediaSummary(project: Project) {
   const images = project.media.filter((m) => m.type === 'image').length
   const videos = project.media.filter((m) => m.type === 'video').length
@@ -223,25 +263,52 @@ function getMediaSummary(project: Project) {
 }
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const cardRef = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  })
+
+  const evenY = useTransform(scrollYProgress, [0, 1], [-10, 10])
+  const oddY = useTransform(scrollYProgress, [0, 1], [10, -10])
+  const cardScale = useTransform(scrollYProgress, [0, 0.25, 0.8, 1], [0.97, 1, 1, 0.985])
+
   const videoCount = project.media.filter((item) => item.type === 'video').length
   const frames = project.previewFrames.slice(0, project.featured ? 4 : 3)
   const isSingle = frames.length === 1
 
   return (
-    <article
+    <motion.article
+      ref={cardRef}
+      style={{
+        ...(reduced ? {} : { scale: cardScale }),
+        '--project-accent': project.accent,
+      } as CSSProperties}
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className={`gallery-card ${project.featured ? 'is-featured' : ''}`}
-      style={{ '--project-accent': project.accent } as CSSProperties}
     >
       <button type="button" className="gallery-stage-btn" onClick={onOpen} aria-label={`باز کردن ${project.title}`}>
         <div className={`gallery-stage ${isSingle ? 'single-frame' : `multi-${frames.length}`} ${project.shape}`}>
           {frames.map((src, i) => (
-            <div className="stage-frame" key={`${project.id}-frame-${i}`}>
+            <motion.div
+              className="stage-frame"
+              key={`${project.id}-frame-${i}`}
+              style={
+                reduced || isSingle
+                  ? undefined
+                  : { y: i % 2 === 0 ? evenY : oddY }
+              }
+            >
               <img
                 src={src}
                 alt={i === 0 ? project.coverAlt : `${project.title} — پیش‌نمایش ${toPersianNumber(i + 1)}`}
                 loading={index < 3 && i === 0 ? 'eager' : 'lazy'}
               />
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -286,7 +353,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
           </button>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
@@ -315,8 +382,8 @@ function Projects({
             <h2>پورتفولیوی طراحی و محصول</h2>
           </div>
           <p className="section-lead">
-            نمایش مستقیم کارها بدون قاب‌های شلوغ؛ روی هر پروژه بزن تا تمام اسلایدها، توضیحات و ویدیوهای قابل پخش رو
-            ببینی.
+            نمایش مستقیم کارها با حرکت هماهنگ با اسکرول؛ روی هر پروژه بزن تا تمام اسلایدها، توضیحات و ویدیوهای قابل
+            پخش رو ببینی.
           </p>
         </div>
 
@@ -363,29 +430,70 @@ function Projects({
 }
 
 function Workflow() {
+  const workflowRef = useRef<HTMLElement>(null)
   const [activeStep, setActiveStep] = useState(0)
+  const reduced = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: workflowRef,
+    offset: ['start 0.65', 'end 0.75'],
+  })
+  const trackProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const idx = Math.min(workflowSteps.length - 1, Math.max(0, Math.floor(latest * workflowSteps.length)))
+    setActiveStep(idx)
+  })
 
   return (
-    <section className="section-block section-surface" id="workflow">
-      <div className="wrap">
-        <div className="section-head">
-          <div>
-            <span className="section-kicker">۰۲ / رویکرد اجرایی</span>
-            <h2>مسیر کار از بریف تا تحویل</h2>
+    <section className="section-block section-surface scroll-workflow-section" id="workflow" ref={workflowRef}>
+      <div className="wrap scroll-workflow-grid">
+        <div className="workflow-sticky-col">
+          <div className="workflow-sticky-inner">
+            <span className="section-kicker">۰۲ / رویکرد اسکرولی از بریف تا تحویل</span>
+            <h2>
+              چهار گام از تحلیل
+              <br />
+              تا خروجی نهایی.
+            </h2>
+            <p className="section-lead">
+              همگام با اسکرول صفحه، مراحل جریان کار رو می‌بینی؛ ترکیب ایده‌پردازی سریع با مدل‌های AI و کارگردانی
+              هنری و تایپوگرافی دقیق در خروجی نهایی.
+            </p>
+
+            <div className="workflow-meter">
+              <div className="workflow-meter-head">
+                <span>مرحلهٔ فعال</span>
+                <strong>{workflowSteps[activeStep]?.n} / ۰۴</strong>
+              </div>
+              <div className="workflow-meter-track" aria-hidden="true">
+                <motion.span style={reduced ? { scaleX: (activeStep + 1) / 4 } : { scaleX: trackProgress }} />
+              </div>
+              <div className="workflow-step-pills">
+                {workflowSteps.map((s, i) => (
+                  <button
+                    key={s.n}
+                    type="button"
+                    className={activeStep === i ? 'is-active' : ''}
+                    onClick={() => {
+                      setActiveStep(i)
+                      document.getElementById(`workflow-step-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                    }}
+                  >
+                    {s.n} · {s.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-          <p className="section-lead">
-            جریان کاری ترکیبی برای رسیدن سریع‌تر به جهت‌گیری بصری درست، با اتکا به کارگردانی هنری و کنترل کیفیت
-            انسانی در خروجی نهایی.
-          </p>
         </div>
 
-        <div className="workflow-grid">
+        <div className="workflow-cards-col">
           {workflowSteps.map((step, i) => (
-            <button
+            <div
+              id={`workflow-step-${i}`}
               key={step.n}
-              type="button"
-              className={`workflow-card ${activeStep === i ? 'is-active' : ''}`}
-              onClick={() => setActiveStep(i)}
+              className={`workflow-stage-card ${activeStep === i ? 'is-active' : ''}`}
               onMouseEnter={() => setActiveStep(i)}
             >
               <div className="workflow-top">
@@ -394,7 +502,7 @@ function Workflow() {
               </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-            </button>
+            </div>
           ))}
         </div>
       </div>
@@ -408,7 +516,7 @@ function Resume({ onOpenProjectById }: { onOpenProjectById: (id: string) => void
   const tabs: { id: 'timeline' | 'products' | 'skills'; label: string }[] = [
     { id: 'timeline', label: 'سوابق کاری و تحصیلات' },
     { id: 'products', label: 'محصولات و پروژه‌های کلیدی' },
-    { id: 'skills', label: 'شایستگی‌ها، ابزارها و AI' },
+    { id: 'skills', label: 'شایستگی‌ها، نرم‌افزارها و مدل‌های AI' },
   ]
 
   const projectLinkMap: Record<string, string> = {
@@ -423,11 +531,34 @@ function Resume({ onOpenProjectById }: { onOpenProjectById: (id: string) => void
         <div className="section-head">
           <div>
             <span className="section-kicker">۰۳ / رزومه و مسیر حرفه‌ای</span>
-            <h2>تجربه، محصولات و مهارت‌ها</h2>
+            <h2>تجربه، محصولات و تسلط بر ابزارهای AI</h2>
           </div>
           <a className="primary-button" href="/resume-print.html" target="_blank" rel="noreferrer">
             مشاهده و دانلود PDF رزومه <Download size={16} />
           </a>
+        </div>
+
+        {/* Always-visible AI Stack Highlight Strip with Icons */}
+        <div className="ai-spotlight-strip" aria-label="تسلط بر مدل‌ها و ابزارهای هوش مصنوعی">
+          <div className="ai-spotlight-head">
+            <span className="ai-spotlight-title">
+              <Sparkles size={15} /> تسلط عملی بر مدل‌ها و ابزارهای AI در فرایند طراحی و اجرا
+            </span>
+            <small>ایده‌پردازی · تصویرسازی · ویدیو و موشن · نمونه‌سازی تعاملی</small>
+          </div>
+          <div className="ai-icon-grid" dir="ltr">
+            {aiToolStack.map((tool) => (
+              <div className="ai-icon-card" key={tool.id} title={tool.roleFa}>
+                <span className="ai-icon-mark">
+                  <AiToolIcon id={tool.id} size={17} />
+                </span>
+                <div>
+                  <strong>{tool.name}</strong>
+                  <small>{tool.modelNote}</small>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="resume-tablist" role="tablist" aria-label="بخش‌های رزومه">
@@ -572,10 +703,16 @@ function Resume({ onOpenProjectById }: { onOpenProjectById: (id: string) => void
             </article>
 
             <article className="skill-cluster">
-              <h3>ابزارهای هوش مصنوعی مولد</h3>
-              <div className="pill-cloud ai-cloud" dir="ltr">
-                {aiTools.map((tool) => (
-                  <span key={tool}>{tool}</span>
+              <h3>نقش مدل‌های هوش مصنوعی در پروژه‌ها</h3>
+              <div className="ai-detail-list">
+                {aiToolStack.map((tool) => (
+                  <div className="ai-detail-row" key={tool.id}>
+                    <div className="ai-detail-name" dir="ltr">
+                      <AiToolIcon id={tool.id} size={15} />
+                      <strong>{tool.name}</strong>
+                    </div>
+                    <span>{tool.roleFa}</span>
+                  </div>
                 ))}
               </div>
             </article>
@@ -606,9 +743,9 @@ function About() {
             انجام بده.
           </p>
           <p>
-            کنار تسلط روی تایپوگرافی، گرید و استانداردهای چاپ و دیجیتال، از ابزارهای AI به‌صورت ساختاریافته برای
-            شتاب دادن به ایده‌پردازی و تست کانسپت استفاده می‌کنم؛ ولی انتخاب، ویرایش توی نرم‌افزارهای تخصصی و کنترل
-            کیفیت نهایی همیشه با نگاه انسانی خودمه.
+            کنار تسلط روی تایپوگرافی، گرید و استانداردهای چاپ و دیجیتال، از مدل‌ها و ابزارهای AI مثل ChatGPT،
+            Claude، Gemini، Antigravity، Midjourney، Nano Banana، Seedance، Runway و Kling به‌صورت ساختاریافته
+            برای ایده‌پردازی، تصویرسازی و تست ایده استفاده می‌کنم؛ ولی کنترل خروجی نهایی همیشه با نگاه انسانی خودمه.
           </p>
         </div>
       </div>
@@ -1038,6 +1175,7 @@ export default function App() {
       <Progress />
       <main>
         <Hero />
+        <ScrollRibbon />
         <Projects
           filter={filter}
           onFilterChange={setFilter}

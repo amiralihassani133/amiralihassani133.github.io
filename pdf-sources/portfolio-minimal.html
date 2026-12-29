@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>امیرعلی حسنی | پورتفولیوی طراحی گرافیک، کمپین و محصول دیجیتال</title>
+  <style>
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-arabic-400.woff2') format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-arabic-700.woff2') format('woff2');font-weight:700 900;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-latin-400.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF}
+    @font-face{font-family:Vazirmatn;src:url('../public/fonts/vazirmatn-latin-700.woff2') format('woff2');font-weight:700 900;unicode-range:U+0000-00FF}
+    @page{size:381mm 214.31mm;margin:0}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#090b0b;color:#f1f3f0;font-family:Vazirmatn,Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .slide{display:flex;flex-direction:column;width:381mm;height:214.31mm;overflow:hidden;padding:12mm 16mm 11mm;background:#090b0b;page-break-after:always;position:relative}
+    .slide:last-child{page-break-after:auto}
+
+    /* Minimal Top & Bottom Chrome */
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:3.5mm;border-bottom:1px solid #ffffff16;font-size:8.2pt;color:#98a29c}
+    .topbar strong{color:#f1f3f0;font-weight:900;letter-spacing:.03em}
+    .topbar .kicker{color:#d9ff52;font-weight:700}
+    .footbar{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:3mm;border-top:1px solid #ffffff16;font-size:7.6pt;color:#8e9791}
+    .footbar a{color:#d9ff52;text-decoration:none;font-weight:700;direction:ltr}
+    .pg{color:#f1f3f0;font-weight:900}
+
+    /* Shared Typography */
+    .eyebrow{color:#d9ff52;font-size:8.5pt;font-weight:700;margin:0 0 2mm}
+    h1,h2,h3,p{margin:0}
+    .h1-hero{font-size:40pt;font-weight:900;line-height:1.15;letter-spacing:-.025em}
+    .h1-hero span{color:#d9ff52}
+    .h2-spread{font-size:24pt;font-weight:900;line-height:1.25}
+    .lead{color:#b6c0ba;font-size:10pt;line-height:1.75;margin-top:2.5mm}
+    .sub{color:#98a29c;font-size:8.6pt;line-height:1.65}
+
+    /* Uniform Matte Frame Containers (NO tilt, NO blur, NO clipping) */
+    .stage{display:grid;grid-template-rows:minmax(0,1fr);gap:4.2mm;flex:1;min-height:0;overflow:hidden;align-items:stretch;padding-block:4.5mm}
+    .frame{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;border:1px solid #ffffff14;border-radius:3.5mm;background:#101313;overflow:hidden}
+    .frame-img{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d1010}
+    .frame-img img{position:absolute;inset:2.2mm;width:calc(100% - 4.4mm);height:calc(100% - 4.4mm);object-fit:contain;margin:auto;border-radius:1.6mm}
+    .frame-cap{flex:none;padding:2mm 2.8mm;border-top:1px solid #ffffff10;color:#c7d0ca;font-size:7.4pt;line-height:1.4;display:flex;justify-content:space-between;align-items:center;gap:2mm}
+    .frame-cap b{color:#d9ff52;font-weight:900}
+    .frame-cap small{color:#8f9993;font-size:7pt;direction:ltr}
+
+    /* Page 1 Cover */
+    .cover-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14mm;align-items:center;flex:1;padding-block:4mm}
+    .cover-meta{display:flex;gap:3mm;flex-wrap:wrap;margin-top:6mm}
+    .pill{padding:1.6mm 4mm;border:1px solid #ffffff24;border-radius:999px;font-size:8pt;color:#d8dfd9}
+    .pill.accent{border-color:#d9ff5266;background:#d9ff5214;color:#d9ff52;font-weight:700}
+    .cover-visual{height:152mm;border:1px solid #ffffff18;border-radius:5mm;background:radial-gradient(circle at 50% 45%,#22271b,transparent 65%),#0e1111;display:flex;align-items:center;justify-content:center;padding:6mm;position:relative}
+    .cover-visual img{max-height:100%;max-width:100%;object-fit:contain}
+    .cover-caption{position:absolute;bottom:4mm;right:5mm;color:#98a29c;font-size:7.6pt}
+
+    /* Page 2 Directory + AI Stack */
+    .dir-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:8mm;flex:1;padding-block:5mm;min-height:0}
+    .dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+    .dir-card{display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 4mm;border:1px solid #ffffff14;border-radius:3.2mm;background:#101313}
+    .dir-card-top{display:flex;justify-content:space-between;align-items:center;color:#d9ff52;font-size:9pt;font-weight:900}
+    .dir-card-top small{color:#8e9791;font-size:7.2pt}
+    .dir-card h3{margin:2mm 0 1mm;font-size:10.5pt;font-weight:900}
+    .dir-card p{color:#9aa49e;font-size:7.5pt;line-height:1.5}
+    .ai-panel{display:flex;flex-direction:column;padding:4.5mm;border:1px solid #d9ff5233;border-radius:3.5mm;background:#101411}
+    .ai-panel h3{font-size:11.5pt;font-weight:900;color:#d9ff52;margin-bottom:1.5mm}
+    .ai-panel>p{color:#bcc5bf;font-size:7.7pt;line-height:1.6;margin-bottom:3mm}
+    .ai-roles{display:grid;gap:2mm;margin-bottom:3.5mm}
+    .ai-role{padding:2mm 2.8mm;border-right:2px solid #d9ff5266;border-radius:1.8mm;background:#0b0e0e}
+    .ai-role b{display:block;color:#e8ede9;font-size:7.5pt;font-weight:900}
+    .ai-role span{display:block;color:#939d97;font-size:6.9pt;line-height:1.45;margin-top:.4mm}
+    .ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2mm;direction:ltr;margin-top:auto}
+    .ai-chip{display:flex;align-items:center;gap:2.2mm;padding:2mm 2.5mm;border:1px solid #ffffff18;border-radius:2.2mm;background:#0a0c0c}
+    .ai-chip svg{width:4.2mm;height:4.2mm;flex:none;color:#d9ff52}
+    .ai-chip b{display:block;font-size:7.6pt;color:#f1f3f0;line-height:1.15}
+    .ai-chip small{display:block;font-size:6.1pt;color:#8e9791;line-height:1.15}
+
+    /* Spread Header */
+    .spread-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-top:4mm}
+    .spread-head p{max-width:140mm;color:#9ea8a2;font-size:8.6pt;line-height:1.65}
+
+    /* Yalda Split & Grids */
+    .yalda-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:minmax(0,1fr);gap:8mm;flex:1;padding-block:5mm;min-height:0;overflow:hidden;align-items:center}
+    .info-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm;margin-top:5mm}
+    .info-card{padding:3.2mm 3.8mm;border:1px solid #ffffff14;border-radius:2.8mm;background:#101313}
+    .info-card span{display:block;color:#d9ff52;font-size:7.4pt;font-weight:700}
+    .info-card strong{display:block;margin-top:1mm;font-size:8.4pt;line-height:1.5;color:#e6ebe7}
+
+    .cols-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3.6mm;min-height:0;overflow:hidden}
+    .cols-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3mm;min-height:0;overflow:hidden}
+    .cols-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3.8mm;min-height:0;overflow:hidden}
+    .cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4.2mm;min-height:0;overflow:hidden}
+    .cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4.5mm;min-height:0;overflow:hidden}
+
+    .char-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.2fr);grid-template-rows:minmax(0,1fr);gap:3.5mm;min-height:0;overflow:hidden}
+    .metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:4mm}
+    .metric-box{padding:3.8mm 4.2mm;border:1px solid #d9ff5233;border-radius:3.2mm;background:#101411}
+    .metric-box b{display:block;color:#d9ff52;font-size:21pt;font-weight:900;line-height:1.2}
+    .metric-box span{display:block;margin-top:1mm;color:#c2cbc5;font-size:8pt}
+
+    .split-vertical{display:grid;grid-template-rows:minmax(0,1fr) 44mm;gap:3.8mm;flex:1;min-height:0;overflow:hidden;padding-block:4mm}
+    .split-2rows{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:3.8mm;flex:1;min-height:0;overflow:hidden;padding-block:4mm}
+
+    /* Closing Contact */
+    .closing-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12mm;flex:1;align-items:center}
+    .contact-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:3.5mm;margin-top:6mm}
+    .contact-card{display:block;padding:4mm;border:1px solid #ffffff1a;border-radius:3mm;background:#101313;text-decoration:none;color:#f1f3f0}
+    .contact-card span{display:block;color:#d9ff52;font-size:7.6pt;font-weight:700}
+    .contact-card strong{display:block;margin-top:1.2mm;font-size:9.8pt;direction:ltr;text-align:right}
+  </style>
+</head>
+<body>
+  <!-- 01: Cover -->
+  <section class="slide">
+    <header class="topbar"><strong>AMIRALI HASSANI · PORTFOLIO 1405</strong><span class="kicker">مینیمال · تصویرمحور · ۱۴۰۵</span></header>
+    <div class="cover-grid">
+      <div>
+        <p class="eyebrow">کارگردانی هنری · سیستم‌های بصری · محصول دیجیتال</p>
+        <h1 class="h1-hero">امیرعلی<br><span>حسنی.</span></h1>
+        <p class="lead">گزیدهٔ کارهای طراحی گرافیک، هویت برند، کمپین و لندینگ تعاملی، تبلیغات دیجیتال، محتوای سوشال، موشن‌گرافیک و رابط کاربری فارسی (RTL)؛ با تسلط بر نرم‌افزارهای Adobe و جریان کار ساختاریافته با مدل‌های هوش مصنوعی.</p>
+        <div class="cover-meta">
+          <span class="pill accent">حدود ۸ سال تجربه</span>
+          <span class="pill">کرفس · لونا · ریتم · کتاب امیر</span>
+          <span class="pill" dir="ltr">amiralihassani133.github.io</span>
+        </div>
+      </div>
+      <div class="cover-visual">
+        <img src="../public/work/yalda-key-visual.webp" alt="کی‌ویژوال انار طلایی کمپین افسانه گنج یلدا">
+        <span class="cover-caption">نمونهٔ شاخص · کمپین یلدای ۱۴۰۵ کرفس</span>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۱ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 02: Directory & AI Mastery -->
+  <section class="slide">
+    <header class="topbar"><strong>فهرست آثار و رویکرد AI</strong><span class="kicker">ساختار پورتفولیو</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">مسیر و فهرست پروژه‌ها</h2></div>
+      <p>آثار به‌صورت تفکیک‌شده بر اساس جنس پروژه چیده شدن؛ از کیس‌استادی صفر تا صد «افسانهٔ گنج یلدا» و اپلیکیشن منتشرشدهٔ «ریتم» تا تبلیغات، موشن، لوگو، بسته‌بندی و نشر.</p>
+    </div>
+    <div class="dir-layout">
+      <div class="dir-grid">
+        <div class="dir-card"><div class="dir-card-top"><span>۰۱</span><small>صفحه ۰۳–۰۶</small></div><div><h3>افسانهٔ گنج یلدا</h3><p>ایده، قصهٔ ۵ پرده‌ای، کارگردانی هنری و اجرای لندینگ تعاملی کرفس (۱۳٬۰۵۴ کاربر یکتا).</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۲</span><small>صفحه ۰۷–۰۹</small></div><div><h3>اپلیکیشن ریتم</h3><p>هویت برند، رابط کاربری روشن و تیره، ۱۰ بنر نهایی استور و انتشار روی کافه‌بازار.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۳</span><small>صفحه ۱۰</small></div><div><h3>تبلیغات دیجیتال کرفس</h3><p>سیستم بنرهای ۴:۵ معرفی قابلیت AI و بنرهای افقی وب و استور مایکت.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۴</span><small>صفحه ۱۱</small></div><div><h3>چالش خودتکونی و کمپین</h3><p>Key Visual چالش ۱۰ هفته ۱۰ کیلو، بادی‌شاک و کمپین‌های مناسبتی و نوروز.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۵</span><small>صفحه ۱۲</small></div><div><h3>محتوای آموزشی کرفس</h3><p>اینفوگرافیک‌های تغذیه، مقایسهٔ کالری، فستینگ و استوری‌های خوراک.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۶</span><small>صفحه ۱۳–۱۴</small></div><div><h3>لونا (اپ و سوشال)</h3><p>۹ بنر استور معرفی قابلیت‌های اپ، تصویرسازی کاراکتری و پست‌های آموزشی.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۷</span><small>صفحه ۱۵</small></div><div><h3>ویدیو و موشن‌گرافیک</h3><p>۱۸ ریلز، تیزر AI، دموی رابط ریتم و موشن کوتاه (قابل پخش آنلاین در سایت).</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۸</span><small>صفحه ۱۶</small></div><div><h3>هویت بصری و بسته‌بندی</h3><p>لوگوهای روال، معظمی، آپادانا، تیمااسپا، بسته‌بندی پفک و قوطی و ست اداری.</p></div></div>
+        <div class="dir-card"><div class="dir-card-top"><span>۰۹</span><small>صفحه ۱۷</small></div><div><h3>نشر، چاپ و جاگیر</h3><p>کتاب امیر، پوستر راشا فینوتک، فلایر نوروزی و کانسپت وب‌اپ جاگیر.</p></div></div>
+      </div>
+
+      <aside class="ai-panel">
+        <h3>تسلط بر مدل‌ها و ابزارهای AI</h3>
+        <p>به‌کارگیری ساختاریافتهٔ ابزارهای زبانی، ایجنتی، تصویرسازی و ویدیو برای ایده‌پردازی و نمونه‌سازی سریع؛ با ویرایش نهایی و تایپوگرافی دقیق در Adobe.</p>
+        <div class="ai-roles">
+          <div class="ai-role"><b>۱. مدل‌های زبانی و کارگردانی محتوا</b><span>بریف، سناریونویسی کمپین، ساختار قصه و معماری پرامپت (ChatGPT · Claude · Gemini · Grok)</span></div>
+          <div class="ai-role"><b>۲. نمونه‌سازی ایجنتی و جریان محصول</b><span>ساخت سریع رابط تعاملی، پورتفولیو و خروجی وب واکنش‌گرا (Antigravity)</span></div>
+          <div class="ai-role"><b>۳. تولید تصویر و کانسپت بصری</b><span>آزمودن نور، متریال، کاراکتر و صحنه پیش از ریتاچ نهایی در Photoshop (Midjourney · Nano Banana)</span></div>
+          <div class="ai-role"><b>۴. تولید ویدیو و موشن کوتاه</b><span>ساخت پلان‌های حرکتی، تیزرهای شبکهٔ اجتماعی و تدوین در Premiere / After Effects (Seedance · Runway · Kling)</span></div>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.65A4.5 4.5 0 0 1 20.5 11a4.5 4.5 0 0 1-1.9 5.95A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.1-2.65A4.5 4.5 0 0 1 3.5 13a4.5 4.5 0 0 1 1.9-5.95A4.5 4.5 0 0 1 12 3Z"/><polygon points="12 8.5 15 10.25 15 13.75 12 15.5 9 13.75 9 10.25"/></svg><div><b>ChatGPT</b><small>GPT Models</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg><div><b>Claude</b><small>Anthropic</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C12 7.5 16.5 12 22 12c-5.5 0-10 4.5-10 10 0-5.5-4.5-10-10-10 5.5 0 10-4.5 10-10Z"/></svg><div><b>Gemini</b><small>Google AI</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 12 4l8 15"/><path d="M7.5 14h9"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Antigravity</b><small>Agentic IDE</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m7 17 10-10"/><path d="M15 9.5V15h-5.5"/></svg><div><b>Grok</b><small>xAI</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 5-9 8-12 1.5 4 4.5 7 8 10"/><path d="M3 19.5c4-1 13-1 18 0"/><path d="M12 5v11"/></svg><div><b>Midjourney</b><small>Image Gen</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17c5 1 10.5-3 12-10-1.5 1-3 1.5-4.5 1.5-1.5 4.5-4.5 6.5-7.5 8.5Z"/><path d="M18 7l1.5-2"/></svg><div><b>Nano Banana</b><small>Gemini Image</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14c1.5-3 3.5-3 5 0s3.5 3 5 0"/></svg><div><b>Seedance</b><small>Video Gen</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg><div><b>Runway</b><small>Gen Video</small></div></div>
+          <div class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v16"/><path d="M18 5 9.5 12 18 19"/><circle cx="18" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Kling</b><small>Motion AI</small></div></div>
+        </div>
+      </aside>
+    </div>
+    <footer class="footbar"><span class="pg">۰۲ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 03: Yalda Overview -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۱ / کرفس · افسانهٔ گنج یلدا</strong><span class="kicker">مطالعهٔ موردی (صفر تا صد) · آذر–دی ۱۴۰۵</span></header>
+    <div class="yalda-hero-grid">
+      <div>
+        <p class="eyebrow">ایده، کارگردانی هنری و اجرای لندینگ تعاملی</p>
+        <h2 class="h2-spread" style="font-size:30pt">افسانهٔ گنج یلدا</h2>
+        <p class="lead">طراحی و پیاده‌سازی یک تجربهٔ گیمیفای‌شدهٔ موبایل متصل به WebView اپلیکیشن کرفس؛ روایت قصهٔ پنج‌پرده‌ای «میترا و دیو دراز‌شب»، مکانیک تپ انار برای جمع‌آوری دونه، بازارچهٔ تخفیف ۱۳ برند و موتور دعوت ۲ برابر شدن شانس قرعه‌کشی آویز طلا.</p>
+        <div class="info-cards">
+          <div class="info-card"><span>نقش من</span><strong>ایده‌پردازی مکانیک، نویسندگی ۵ پرده، طراحی کاراکتر، UI موبایل و اجرای کامل لندینگ</strong></div>
+          <div class="info-card"><span>آدرس کمپین</span><strong dir="ltr">yalda.karafsapp.com</strong></div>
+          <div class="info-card"><span>ساختار تعامل</span><strong>۲ راند رایگان روزانه (۳۰ ثانیه) + همگام‌سازی کد معرف با اپ کرفس</strong></div>
+          <div class="info-card"><span>هدیهٔ مستقل</span><strong>بازارچهٔ تخفیف برندها + کد هدیهٔ ۷۵٪ اشتراک کرفس</strong></div>
+        </div>
+      </div>
+      <div class="frame" style="height:100%">
+        <div class="frame-img"><img src="print-assets/work__yalda-hero.jpg" alt="صفحه شروع لندینگ افسانه گنج یلدا"></div>
+        <div class="frame-cap"><span>صفحهٔ آغازین لندینگ موبایل — «انارتو آبلمبو کن و طلا ببر!»</span><b>WebView UX</b></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۳ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 04: Yalda 5-Act Story & Characters -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۱ / افسانهٔ گنج یلدا — روایت پنج‌پرده‌ای و کاراکترها</strong><span class="kicker">قصه‌گویی تعاملی و دارایی‌های بازی</span></header>
+    <div class="split-vertical">
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-1.jpg" alt="پرده اول"></div><div class="frame-cap"><span>۱. شبی که سپیده نیامد</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-2.jpg" alt="پرده دوم"></div><div class="frame-cap"><span>۲. میثاق روشنایی</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-3.jpg" alt="پرده سوم"></div><div class="frame-cap"><span>۳. نشان یاران سپیده</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-4.jpg" alt="پرده چهارم"></div><div class="frame-cap"><span>۴. بازارچهٔ پشت دروازه</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-5.jpg" alt="پرده پنجم"></div><div class="frame-cap"><span>۵. آخرین نگهبان یلدا</span></div></div>
+      </div>
+      <div class="char-strip">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-char-mitra.jpg" alt="میترا"></div><div class="frame-cap"><span>کاراکتر میترا</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-char-div.jpg" alt="دیو دراز‌شب"></div><div class="frame-cap"><span>دیو دراز‌شب</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-char-pir.jpg" alt="پیر بازارچه"></div><div class="frame-cap"><span>پیر بازارچه</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-pomegranate-stages.jpg" alt="۷ مرحله تغییر انار"></div><div class="frame-cap"><span>۷ مرحلهٔ شکستن انار حین تپ در راند بازی</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۴ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 05: Yalda End-to-End UX Flow -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۱ / افسانهٔ گنج یلدا — جریان کامل کاربر در موبایل</strong><span class="kicker">از ورود OTP تا بازارچه و کد هدیه</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">مسیر ۶ مرحله‌ای کاربر در لندینگ</h2></div>
+      <p>طراحی یکپارچهٔ تمام صفحات واقعی روی موبایل با اتصال مستقیم به احراز هویت، ثبت راند و پروفایل بازیکن.</p>
+    </div>
+    <div class="stage cols-6">
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-otp-form.jpg" alt="ورود"></div><div class="frame-cap"><b>۰۱</b><span>ورود شمارهٔ موبایل</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-otp-verify.jpg" alt="کد تایید"></div><div class="frame-cap"><b>۰۲</b><span>تایید پیامکی OTP</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-game.jpg" alt="راند بازی"></div><div class="frame-cap"><b>۰۳</b><span>راند ۳۰ ثانیه‌ای تپ</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-bazaar.jpg" alt="بازارچه"></div><div class="frame-cap"><b>۰۴</b><span>بازارچهٔ ۱۳ برند</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-referral.jpg" alt="دعوت دوستان"></div><div class="frame-cap"><b>۰۵</b><span>دعوت با کد معرف</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-discount.jpg" alt="هدیه ۷۵ درصد"></div><div class="frame-cap"><b>۰۶</b><span>پروفایل و هدیهٔ ۷۵٪</span></div></div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۵ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 06: Yalda Impact & Guides -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۱ / افسانهٔ گنج یلدا — گزارش عملکرد و اقلام راهنما</strong><span class="kicker">۲۵ آذر تا ۶ دی ۱۴۰۵</span></header>
+    <div class="metrics-row">
+      <div class="metric-box"><b>۱۳٬۰۵۴</b><span>کاربر یکتای کمپین (۳۴٬۸۰۵ بازدید)</span></div>
+      <div class="metric-box"><b>۱۲٬۱۹۶</b><span>بازیکن با نتیجهٔ ثبت‌شده (۹۳٫۴٪)</span></div>
+      <div class="metric-box"><b>۱٬۹۸۶</b><span>تکمیل حساب کرفس (۷۷۱ دعوت موفق)</span></div>
+      <div class="metric-box"><b>۶٬۷۲۶</b><span>دریافت کد تخفیف از ۱۳ برند بازارچه</span></div>
+    </div>
+    <div class="stage cols-3" style="padding-top:4.5mm">
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-draw-active.jpg" alt="قرعه‌کشی آویز طلا"></div><div class="frame-cap"><span>نمای وضعیت قرعه‌کشی و ۱۰ دعوت موفق</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-story-gold.jpg" alt="استوری کرفس بهت طلا میده"></div><div class="frame-cap"><span>استوری کمپین — «کرفس بهت طلا می‌ده!»</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__yalda-guide.jpg" alt="اینفوگرافیک راهنمای بازی"></div><div class="frame-cap"><span>اینفوگرافیک راهنمای مراحل بازی</span></div></div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۶ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 07: Rhythm UI & Wide Feature Cards -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۲ / ریتم (Rhythm) — محصول مستقل فارسی</strong><span class="kicker">منتشرشده روی کافه‌بازار · دارای مشترک فعال</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">رابط کاربری و بنرهای ویژگی ریتم</h2></div>
+      <p>طراحی کامل برندبوک v1.0، مسکات «ریتمو»، رابط واقعی اندروید در حالت روشن و تیره و بنرهای معرفی قابلیت‌ها (<span dir="ltr">rhythmapp.ir</span>).</p>
+    </div>
+    <div class="split-vertical">
+      <div class="cols-3">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-today.jpg" alt="صفحه امروز ریتم"></div><div class="frame-cap"><span>صفحهٔ خانه (امروز) — عادت‌ها و کارها</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-focus.jpg" alt="وقت تمرکز ریتم"></div><div class="frame-cap"><span>فضای تایمر و وقت تمرکز</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-stats.jpg" alt="آمار ریتم حالت تیره"></div><div class="frame-cap"><span>تقویم پایداری و آمار در حالت تیره</span></div></div>
+      </div>
+      <div class="cols-2">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-wide-01.jpg" alt="ریتم پرو"></div><div class="frame-cap"><span>بنر عریض «ریتم پرو — امکانات حرفه‌ای»</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-wide-04.jpg" alt="قدم‌شمار هوشمند"></div><div class="frame-cap"><span>بنر عریض «قدم‌شمار هوشمند» با کاراکتر ریتمو</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۷ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 08: Rhythm Final Store Banners 1-5 -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۲ / ریتم — بنرهای نهایی استور (۱ تا ۵)</strong><span class="kicker">کافه‌بازار / گوگل‌پلی · ۱۵۳۰×۲۷۲۰</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">اسکرین‌شات‌های استور — بخش اول</h2></div>
+      <p>پنج اسلاید اول از ست نهایی بنرهای ریتم با نمایش رابط واقعی اپلیکیشن، ثبت صوتی و ساخت تسک با هوش مصنوعی.</p>
+    </div>
+    <div class="stage cols-5">
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-01.jpg" alt="بنر ۱"></div><div class="frame-cap"><b>۰۱</b><span>همه کارهای روزت در یک جریان</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-02.jpg" alt="بنر ۲"></div><div class="frame-cap"><b>۰۲</b><span>قدم‌های روزانت رو دنبال کن</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-03.jpg" alt="بنر ۳"></div><div class="frame-cap"><b>۰۳</b><span>بگو، ریتم می‌نویسه (صوتی)</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-04.jpg" alt="بنر ۴"></div><div class="frame-cap"><b>۰۴</b><span>ساخت تسک با هوش مصنوعی</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-05.jpg" alt="بنر ۵"></div><div class="frame-cap"><b>۰۵</b><span>اولویت‌بندی هوشمند تسک‌ها</span></div></div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۸ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 09: Rhythm Final Store Banners 6-10 -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۲ / ریتم — بنرهای نهایی استور (۶ تا ۱۰)</strong><span class="kicker">کافه‌بازار / گوگل‌پلی · ۱۵۳۰×۲۷۲۰</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">اسکرین‌شات‌های استور — بخش دوم</h2></div>
+      <p>پنج اسلاید دوم از بنرهای نهایی ریتم شامل تمرکز و نشان‌ها، چالش‌های هم‌ریتم، عادت‌سازی، آمار و تحلیل هفتگی.</p>
+    </div>
+    <div class="stage cols-5">
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-06.jpg" alt="بنر ۶"></div><div class="frame-cap"><b>۰۶</b><span>تمرکز کن و نشان‌ها رو بگیر</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-07.jpg" alt="بنر ۷"></div><div class="frame-cap"><b>۰۷</b><span>مسیر و چالش هم‌ریتم بساز</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-08.jpg" alt="بنر ۸"></div><div class="frame-cap"><b>۰۸</b><span>با یه لمس عادت بساز</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-09.jpg" alt="بنر ۹"></div><div class="frame-cap"><b>۰۹</b><span>روند پیشرفتت رو شفاف ببین</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__rhythm-banner-10.jpg" alt="بنر ۱۰"></div><div class="frame-cap"><b>۱۰</b><span>تحلیل هفتگی و امکانات حرفه‌ای</span></div></div>
+    </div>
+    <footer class="footbar"><span class="pg">۰۹ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 10: Karafs Digital Ads & Store Banners -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۳ / کرفس — تبلیغات دیجیتال و بنرهای استور</strong><span class="kicker">Google Ads · مایکت · ۴:۵ و عریض</span></header>
+    <div class="split-vertical">
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ads-one.jpg" alt="ثبت با عکس برگر"></div><div class="frame-cap"><span>ثبت غذا با عکس (آبی)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ads-sushi.jpg" alt="سوشی"></div><div class="frame-cap"><span>نسخهٔ سبز (سوشی)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ads-tahchin.jpg" alt="ته‌چین"></div><div class="frame-cap"><span>نسخهٔ زرد (ته‌چین)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ads-cupcake.jpg" alt="کاپ‌کیک"></div><div class="frame-cap"><span>نسخهٔ سرخابی (کاپ‌کیک)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ads-voice-pasta.jpg" alt="ثبت صوتی پاستا"></div><div class="frame-cap"><span>ثبت صوتی و تصویری (نارنجی)</span></div></div>
+      </div>
+      <div class="cols-2">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-banner-ai.jpg" alt="بنر وب AI کرفس"></div><div class="frame-cap"><span>بنر عریض وب — «هوش مصنوعی به کرفس اضافه شد!»</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-banner-myket.jpg" alt="بنر استور مایکت کرفس"></div><div class="frame-cap"><span>بنر استور مایکت — «با کرفس، سلامتی سبک زندگیه!»</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۰ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 11: Karafs Challenges & Seasonal Campaigns -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۴ / کرفس — چالش خودتکونی و کمپین‌های تخفیف</strong><span class="kicker">هویت چالش و استوری‌های کمپین</span></header>
+    <div class="split-2rows">
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ch-trophy.jpg" alt="چالش خودتکونی"></div><div class="frame-cap"><span>خودتکونی — ۱۰ هفته ۱۰ کیلو</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ch-suitcase.jpg" alt="چمدان خودتکونی"></div><div class="frame-cap"><span>هم خونه‌تکونی، هم خودتکونی</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ch-mirror.jpg" alt="آینه خودتکونی"></div><div class="frame-cap"><span>نسخهٔ تغییر جلوی آینه</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ch-scale.jpg" alt="ترازو"></div><div class="frame-cap"><span>قدم‌به‌قدم تا وزن هدف</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ch-bodyshock.jpg" alt="بادی‌شاک"></div><div class="frame-cap"><span>قوانین چالش بادی‌شاک</span></div></div>
+      </div>
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-campaign-one.jpg" alt="پروتئین‌پلاس"></div><div class="frame-cap"><span>کمپین پروتئین‌پلاس (۷۵٪)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-campaign-three.jpg" alt="لانچ هوش مصنوعی"></div><div class="frame-cap"><span>لانچ نسخهٔ هوشمند کرفس</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-camp-50off.jpg" alt="تخفیف ۵۰ درصد"></div><div class="frame-cap"><span>تخفیف ۵۰٪ + ۳ ماه اضافه</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-camp-nowruz85.jpg" alt="نوروز ۸۵ درصد"></div><div class="frame-cap"><span>کمپین نوروز (۸۵٪ تخفیف)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-camp-receipt.jpg" alt="فیش تعویض پکیج"></div><div class="frame-cap"><span>انعطاف‌پذیری وعده غذایی</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۱ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 12: Karafs Educational & Social Content -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۵ / کرفس — محتوای آموزشی و اینفوگرافیک سوشال</strong><span class="kicker">پست‌های ۴:۵ و استوری‌های ۹:۱۶</span></header>
+    <div class="split-2rows">
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-cafe100.jpg" alt="۱۰۰ کالری کافه"></div><div class="frame-cap"><span>۱۰۰ کالری یعنی چقدر؟</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-egg.jpg" alt="زمان پخت تخم مرغ"></div><div class="frame-cap"><span>تخم‌مرغ رو چقدر می‌پزی؟</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-soda.jpg" alt="قند نوشابه"></div><div class="frame-cap"><span>قند یک لیوان نوشابه</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-content-one.jpg" alt="فستینگ ۵:۲ و ۶:۱"></div><div class="frame-cap"><span>دو روش فستینگ ۵:۲ و ۶:۱</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-content-three.jpg" alt="برنج کته و آبکش"></div><div class="frame-cap"><span>برنج کته در مقابل آبکش</span></div></div>
+      </div>
+      <div class="cols-5">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-cake.jpg" alt="کیک رژیمی"></div><div class="frame-cap"><span>کیک رژیمی بدون شکر</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-watermelon.jpg" alt="هندونه یلدا"></div><div class="frame-cap"><span>هندونه شب یلدا چطور بخوریم؟</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-greentea.jpg" alt="چای سبز"></div><div class="frame-cap"><span>لاغری با چای سبز</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-walking.jpg" alt="پیاده‌روی"></div><div class="frame-cap"><span>تاثیر پیاده‌روی روی لاغری</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__karafs-ed-injections.jpg" alt="آمپول لاغری"></div><div class="frame-cap"><span>۴ نفر و آمپول لاغری</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۲ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 13: Luna App Store Showcase Banners -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۶ / لونا — بنرهای معرفی اپلیکیشن سلامت زنان</strong><span class="kicker">اسکرین‌شات استور و معرفی امکانات</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">معرفی امکانات اپلیکیشن لونا</h2></div>
+      <p>طراحی ست ۹ تایی بنرهای استور با نورپردازی یکدست و برچسب‌های شناور برای معرفی پیگیری چرخه، حال‌وهوا، همراه و گزارش.</p>
+    </div>
+    <div class="stage cols-5">
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-banner-01.jpg" alt="لونا ۱"></div><div class="frame-cap"><b>۰۱</b><span>پیگیری دورهٔ پریود</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-banner-02.jpg" alt="لونا ۲"></div><div class="frame-cap"><b>۰۲</b><span>تقویم حال‌وهوای ماه</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-banner-04.jpg" alt="لونا ۴"></div><div class="frame-cap"><b>۰۴</b><span>ارتباط صمیمی با هم‌راه</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-banner-05.jpg" alt="لونا ۵"></div><div class="frame-cap"><b>۰۵</b><span>تاریخچه و گزارش وضعیت</span></div></div>
+      <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-banner-09.jpg" alt="لونا ۹"></div><div class="frame-cap"><b>۰۹</b><span>همراهی هفته به هفته بارداری</span></div></div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۳ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 14: Luna Social & Illustration -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۶ / لونا — محتوای سوشال و تصویرسازی</strong><span class="kicker">اینفوگرافیک آموزشی و کاراکتر</span></header>
+    <div class="split-2rows">
+      <div class="cols-3">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-post-products.jpg" alt="نواربهداشتی تامپون یا کاپ"></div><div class="frame-cap"><span>نواربهداشتی، تامپون یا کاپ؟</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-post-contraception.jpg" alt="روش‌های جلوگیری"></div><div class="frame-cap"><span>انواع روش‌های جلوگیری از بارداری</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-post-consent.jpg" alt="سکوت علامت رضایت نیست"></div><div class="frame-cap"><span>تصویرسازی خطی — «سکوت علامت رضایت نیست»</span></div></div>
+      </div>
+      <div class="cols-3">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-cover-purple.jpg" alt="کاور بنفش لونا"></div><div class="frame-cap"><span>کاور ۹:۱۶ — چالش نواربهداشتی</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-cover-teal.jpg" alt="کاور فیروزه‌ای لونا"></div><div class="frame-cap"><span>کاور ۹:۱۶ — «من، روز اول پریود»</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__luna-two.jpg" alt="نمودار PMS"></div><div class="frame-cap"><span>نمودار طنز روز عادی در مقابل PMS</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۴ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 15: Video & Motion Showcase -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۷ / ویدیو، ریلز و موشن‌گرافیک</strong><span class="kicker">۱۸ اثر ویدیویی قابل پخش در پورتفولیوی آنلاین</span></header>
+    <div class="spread-head">
+      <div><h2 class="h2-spread">موشن‌گرافیک، ریلز و دموی محصول</h2></div>
+      <p>فریم‌های منتخب از ۱۸ ویدیوی ساخته‌شده برای کرفس، یلدا، ریتم و لونا؛ <a href="https://amiralihassani133.github.io" style="color:#d9ff52;text-decoration:none;font-weight:700">برای پخش آنلاین ویدیوها به پورتفولیوی وب مراجعه کنید ↗</a></p>
+    </div>
+    <div class="split-2rows">
+      <div class="cols-4">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__karafs-yalda-reel.jpg" alt="ریلز یلدا"></div><div class="frame-cap"><span>ریلز داستانی گنج یلدا</span><small>01:09</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__karafs-yalda-tutorial.jpg" alt="آموزش یلدا"></div><div class="frame-cap"><span>ویدیو آموزش بازی یلدا</span><small>00:32</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__karafs-reel-75off.jpg" alt="ریلز ۷۵ درصد"></div><div class="frame-cap"><span>ریلز کمپین ۷۵٪ و اقساط</span><small>00:32</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__karafs-teaser-ai.jpg" alt="تیزر AI"></div><div class="frame-cap"><span>تیزر ثبت غذا با AI</span><small>00:33</small></div></div>
+      </div>
+      <div class="cols-4">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__rhythm-story.jpg" alt="استوری ریتم"></div><div class="frame-cap"><span>استوری موشن معرفی ریتم</span><small>00:30</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__rhythm-feature-task.jpg" alt="دمو تسک ریتم"></div><div class="frame-cap"><span>دمو ساخت تسک با AI در ریتم</span><small>00:55</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__luna-motion-period-mood.jpg" alt="موشن لونا"></div><div class="frame-cap"><span>موشن کاراکتری لونا</span><small>00:10</small></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__posters__karafs-motion-ghormeh.jpg" alt="قرمه سبزی"></div><div class="frame-cap"><span>موشن «اگه قرمه‌سبزی موزیک بود»</span><small>00:20</small></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۵ / ۱۸</span><a href="https://amiralihassani133.github.io">پخش آنلاین همهٔ ۱۸ ویدیو در amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 16: Branding, Logos & Packaging -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۸ / هویت بصری، لوگو و بسته‌بندی</strong><span class="kicker">پروژه‌های مستقل · گرید یکدست</span></header>
+    <div class="split-2rows">
+      <div class="cols-4">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-reval-logo.jpg" alt="روال"></div><div class="frame-cap"><span>لوگوتایپ دوزبانه روال / REVAL</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-moazamy-sign.jpg" alt="تابلو معظمی"></div><div class="frame-cap"><span>نشان مجموعهٔ معظمی روی تابلو</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-apadana-logo.jpg" alt="آپادانا"></div><div class="frame-cap"><span>طراحی نشان آپادانا</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-timaspa-logo.jpg" alt="تیمااسپا"></div><div class="frame-cap"><span>هویت و نشان گلدوزی تیمااسپا</span></div></div>
+      </div>
+      <div class="cols-4">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-bermuda-tags.jpg" alt="اتیکت برمودا"></div><div class="frame-cap"><span>اتیکت آویز پوشاک برمودا</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__pack-chips-front.jpg" alt="بسته‌بندی پفک"></div><div class="frame-cap"><span>طراحی بسته‌بندی اسنک</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__pack-coca-cans.jpg" alt="قوطی کوکاکولا"></div><div class="frame-cap"><span>کانسپت بسته‌بندی قوطی</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-keloncloud.jpg" alt="کلون کلود"></div><div class="frame-cap"><span>بروشور و ست برند کلون‌کلود</span></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۶ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 17: Publishing, Print & Jagir Concept -->
+  <section class="slide">
+    <header class="topbar"><strong>۰۹ / نشر (کتاب امیر)، چاپ تجاری و جاگیر</strong><span class="kicker">۱۳۹۷–۱۴۰۵</span></header>
+    <div class="split-2rows">
+      <div class="cols-4">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__pub-zibatarin-cover.jpg" alt="زیباترین خیال"></div><div class="frame-cap"><span>جلد کتاب «زیباترین خیال»</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-nowruz-flyer.jpg" alt="فلایر نوروزی"></div><div class="frame-cap"><span>فلایر چاپی A5 کرفس × لونا</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__brand-rasha-poster.jpg" alt="پوستر راشا"></div><div class="frame-cap"><span>پوستر سرویس‌های راشا فینوتک</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__pub-mosbat100.jpg" alt="پروژه مثبت ۱۰۰"></div><div class="frame-cap"><span>پوستر رویداد «پروژه مثبت ۱۰۰»</span></div></div>
+      </div>
+      <div class="cols-3">
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__pub-martindale.jpg" alt="مارتیندیل"></div><div class="frame-cap"><span>بنرهای رفرنس کتاب امیر (Martindale)</span></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__jagir-calendar.jpg" alt="کانسپت جاگیر"></div><div class="frame-cap"><span>جاگیر — تقویم شمسی RTL</span><b>کانسپت · متوقف فعلی</b></div></div>
+        <div class="frame"><div class="frame-img"><img src="print-assets/work__jagir-reports.jpg" alt="گزارش جاگیر"></div><div class="frame-cap"><span>داشبورد گزارش جلسات جاگیر</span><b>کانسپت</b></div></div>
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۷ / ۱۸</span><a href="https://amiralihassani133.github.io">https://amiralihassani133.github.io ↗</a></footer>
+  </section>
+
+  <!-- 18: Contact & Links -->
+  <section class="slide">
+    <header class="topbar"><strong>تماس و دسترسی آنلاین</strong><span class="kicker">پورتفولیو و رزومهٔ زنده</span></header>
+    <div class="closing-grid">
+      <div>
+        <p class="eyebrow">برای پروژه یا همکاری</p>
+        <h2 class="h1-hero" style="font-size:34pt">برای پروژه یا همکاری<br><span>در تماس باشیم.</span></h2>
+        <p class="lead">تمام مطالعات موردی، تصاویر کامل و ۱۸ ویدیوی قابل پخش در پورتفولیوی آنلاین، به همراه نسخهٔ قابل چاپ رزومه، همیشه به‌روز و در دسترس‌اند.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="https://amiralihassani133.github.io"><span>پورتفولیوی آنلاین (شامل ویدیوها)</span><strong>amiralihassani133.github.io ↗</strong></a>
+          <a class="contact-card" href="https://amiralihassani133.github.io/resume-print.html"><span>نسخهٔ ویژوال رزومه (A4)</span><strong>.../resume-print.html ↗</strong></a>
+          <a class="contact-card" href="mailto:amiralihassani69@gmail.com"><span>ایمیل</span><strong>amiralihassani69@gmail.com</strong></a>
+          <a class="contact-card" href="tel:+989397971164"><span>شماره تماس</span><strong>+98 939 797 1164</strong></a>
+          <a class="contact-card" href="https://t.me/amirali_ha79"><span>تلگرام</span><strong>@amirali_ha79 ↗</strong></a>
+          <a class="contact-card" href="https://www.linkedin.com/in/amirali-hassani-14981a341/"><span>لینکدین</span><strong>Amirali Hassani ↗</strong></a>
+        </div>
+      </div>
+      <div class="cover-visual">
+        <img src="../public/amirali-portrait-cutout.webp" alt="پرترهٔ امیرعلی حسنی">
+      </div>
+    </div>
+    <footer class="footbar"><span class="pg">۱۸ / ۱۸</span><span>تهران، ایران · ۱۴۰۵</span></footer>
+  </section>
+</body>
+</html>

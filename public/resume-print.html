@@ -12,89 +12,110 @@
     @page{size:A4;margin:0}
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:#e8eae5;color:#111514;font-family:Vazirmatn,Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body{font-size:9pt;line-height:1.62}
+    body{font-size:8.9pt;line-height:1.6}
     .page{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;background:#f7f7f4;page-break-after:always}
     .page:last-child{page-break-after:auto}
 
     /* Page 1 Dark Editorial Banner */
-    .cv-hero{display:flex;justify-content:space-between;align-items:center;gap:8mm;padding:10mm 14mm 8.5mm;background:#0b1014;color:#f2f4f0}
-    .cv-hero-kicker{color:#8fb527;font-size:7.6pt;font-weight:700;letter-spacing:.02em}
-    .cv-hero h1{margin:1mm 0 0;font-size:23pt;font-weight:900;line-height:1.2}
-    .cv-hero-role{margin-top:1mm;color:#c9d2cc;font-size:9.3pt;font-weight:700}
-    .cv-contact{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;margin-top:3.5mm;color:#d6ddd8;font-size:7.7pt}
+    .cv-hero{display:flex;justify-content:space-between;align-items:center;gap:8mm;padding:9.5mm 14mm 8mm;background:#0b1014;color:#f2f4f0}
+    .cv-hero-kicker{color:#a8ce38;font-size:7.5pt;font-weight:700;letter-spacing:.02em}
+    .cv-hero h1{margin:1mm 0 0;font-size:22.5pt;font-weight:900;line-height:1.2}
+    .cv-hero-role{margin-top:1mm;color:#c9d2cc;font-size:9.1pt;font-weight:700}
+    .cv-contact{display:flex;flex-wrap:wrap;gap:1.5mm 4.5mm;margin-top:3.2mm;color:#d6ddd8;font-size:7.6pt}
     .cv-contact a{color:inherit;text-decoration:none}
     .cv-contact b{color:#d9ff52;font-weight:700}
-    .avatar{width:24mm;height:24mm;flex:none;border-radius:50%;border:2px solid #d9ff5244;background:#161d19;object-fit:contain}
+    .avatar{width:23.5mm;height:23.5mm;flex:none;border-radius:50%;border:2px solid #d9ff5244;background:#161d19;object-fit:contain}
 
     /* 4 Pillars Strip */
     .pillars{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #d5dbd2;background:#eef1ea}
-    .pillar{padding:3.2mm 4mm;border-left:1px solid #d5dbd2}
+    .pillar{padding:3mm 3.8mm;border-left:1px solid #d5dbd2}
     .pillar:last-child{border-left:0}
-    .pillar strong{display:block;color:#111514;font-size:8.2pt;font-weight:900}
-    .pillar span{display:block;margin-top:.6mm;color:#546057;font-size:7.1pt}
+    .pillar strong{display:block;color:#111514;font-size:8.1pt;font-weight:900}
+    .pillar span{display:block;margin-top:.5mm;color:#546057;font-size:7pt}
 
-    .page-body{display:flex;flex-direction:column;flex:1;padding:6.5mm 14mm 7mm}
-    .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.5mm;padding-bottom:1.3mm;border-bottom:1.5px solid #161d19;font-size:10.3pt;font-weight:900}
-    .sec-title span{color:#526900;font-size:7.4pt;font-weight:700}
+    .page-body{display:flex;flex-direction:column;flex:1;padding:6mm 14mm 6.5mm}
+    .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.3mm;padding-bottom:1.2mm;border-bottom:1.5px solid #161d19;font-size:10pt;font-weight:900}
+    .sec-title span{color:#526900;font-size:7.2pt;font-weight:700}
 
-    .summary-text{margin:0 0 5mm;color:#2f3933;font-size:8.35pt;line-height:1.72}
+    .summary-text{margin:0 0 4.5mm;color:#2f3933;font-size:8.2pt;line-height:1.7}
 
     /* Visual Timeline */
-    .timeline{display:grid;gap:3.6mm;padding-right:3.5mm;border-right:1.5px solid #c5cec0;margin-bottom:5mm}
+    .timeline{display:grid;gap:3.3mm;padding-right:3.5mm;border-right:1.5px solid #c5cec0;margin-bottom:4.5mm}
     .job{position:relative;padding-right:2.5mm}
     .job::before{content:'';position:absolute;right:-4.9mm;top:1.7mm;width:2.3mm;height:2.3mm;border-radius:50%;background:#111514;border:1.5px solid #d9ff52}
     .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
-    .job-head h3{margin:0;font-size:9.1pt;font-weight:900}
-    .job-head h3 strong{color:#415604;font-size:8.3pt}
-    .job-head time{color:#556258;font-size:7.4pt;font-weight:700;white-space:nowrap}
-    .job ul{margin:1.3mm 0 0;padding:0 4mm 0 0;color:#38443d;font-size:7.85pt;line-height:1.62}
-    .job li+li{margin-top:.7mm}
+    .job-head h3{margin:0;font-size:9pt;font-weight:900}
+    .job-head h3 strong{color:#415604;font-size:8.2pt}
+    .job-head time{color:#556258;font-size:7.3pt;font-weight:700;white-space:nowrap}
+    .job ul{margin:1.2mm 0 0;padding:0 4mm 0 0;color:#38443d;font-size:7.75pt;line-height:1.6}
+    .job li+li{margin-top:.6mm}
+
+    /* Page 1 AI Mastery Strip */
+    .p1-ai-strip{margin:0 0 3.5mm;padding:2.4mm 3mm;border:1px solid #d1d8cc;border-radius:2.4mm;background:#eef1ea}
+    .p1-ai-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.6mm}
+    .p1-ai-head strong{font-size:8.2pt;font-weight:900;color:#111514}
+    .p1-ai-head span{font-size:6.8pt;font-weight:700;color:#526900}
+    .p1-ai-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5mm;direction:ltr}
+    .p1-ai-item{display:flex;align-items:center;gap:1.5mm;padding:1.2mm 1.8mm;border:1px solid #d1d8cc;border-radius:1.7mm;background:#fff}
+    .p1-ai-item svg{width:3.3mm;height:3.3mm;flex:none;color:#415604}
+    .p1-ai-item b{display:block;font-size:6.8pt;font-weight:700;color:#111514;line-height:1.15}
+    .p1-ai-item small{display:block;font-size:5.5pt;color:#556258;line-height:1.15}
 
     /* 4-Step Visual Process */
-    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-top:auto}
-    .process-card{padding:2.8mm 3mm;border:1px solid #d1d8cc;border-radius:2.5mm;background:#fff}
-    .process-card b{display:block;color:#526900;font-size:8.4pt;font-weight:900}
-    .process-card h4{margin:.7mm 0 1mm;font-size:8.1pt;font-weight:900}
-    .process-card p{margin:0;color:#505c53;font-size:7.2pt;line-height:1.52}
+    .workflow-block{margin-top:auto}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+    .process-card{padding:2.6mm 2.8mm;border:1px solid #d1d8cc;border-radius:2.4mm;background:#fff}
+    .process-card b{display:block;color:#526900;font-size:8.2pt;font-weight:900}
+    .process-card h4{margin:.6mm 0 .9mm;font-size:8pt;font-weight:900}
+    .process-card p{margin:0;color:#505c53;font-size:7pt;line-height:1.5}
 
-    .cv-footer{display:flex;justify-content:space-between;align-items:center;padding:3mm 14mm 4.5mm;border-top:1px solid #d5dbd2;color:#5a665d;font-size:7.4pt}
+    .cv-footer{display:flex;justify-content:space-between;align-items:center;padding:2.8mm 14mm 4mm;border-top:1px solid #d5dbd2;color:#5a665d;font-size:7.2pt}
     .cv-footer a{color:#354a02;font-weight:700;text-decoration:none}
 
-    /* Page 2: Visual Projects + Competencies + Education */
-    .p2-head{display:flex;justify-content:space-between;align-items:center;padding:7.5mm 14mm 5.5mm;border-bottom:2px solid #111514;background:#fff}
-    .p2-head h1{margin:0;font-size:15pt;font-weight:900}
-    .p2-head span{color:#526900;font-size:8pt;font-weight:700}
+    /* Page 2 */
+    .p2-head{display:flex;justify-content:space-between;align-items:center;padding:6.5mm 14mm 4.8mm;border-bottom:2px solid #111514;background:#fff}
+    .p2-head h1{margin:0;font-size:14pt;font-weight:900}
+    .p2-head span{color:#526900;font-size:7.8pt;font-weight:700}
 
-    .visual-projects{display:grid;gap:2.7mm;margin-bottom:5mm}
-    .vp-card{display:grid;grid-template-columns:22mm 1fr;gap:3.2mm;align-items:center;padding:2.4mm 3mm;border:1px solid #d2d9cd;border-radius:2.8mm;background:#fff}
-    .vp-card.no-thumb{grid-template-columns:1fr}
-    .vp-thumb{width:22mm;height:17mm;overflow:hidden;border-radius:1.8mm;background:#0e1211;display:flex;align-items:center;justify-content:center}
+    .visual-projects{display:grid;gap:2.1mm;margin-bottom:4mm}
+    .vp-card{display:grid;grid-template-columns:19mm 1fr;gap:2.8mm;align-items:center;padding:2mm 2.6mm;border:1px solid #d2d9cd;border-radius:2.5mm;background:#fff}
+    .vp-thumb{width:19mm;height:14.5mm;overflow:hidden;border-radius:1.6mm;background:#0e1211;display:flex;align-items:center;justify-content:center}
     .vp-thumb img{width:100%;height:100%;object-fit:contain}
-    .vp-top{display:flex;justify-content:space-between;align-items:center;gap:3mm}
-    .vp-top h3{margin:0;font-size:8.9pt;font-weight:900}
-    .vp-badges{display:flex;align-items:center;gap:2mm}
-    .vp-badge{padding:.4mm 2mm;border-radius:999px;background:#e6efc8;color:#344808;font-size:6.7pt;font-weight:700;white-space:nowrap}
+    .vp-top{display:flex;justify-content:space-between;align-items:center;gap:2.5mm}
+    .vp-top h3{margin:0;font-size:8.6pt;font-weight:900}
+    .vp-badges{display:flex;align-items:center;gap:1.8mm}
+    .vp-badge{padding:.35mm 1.8mm;border-radius:999px;background:#e6efc8;color:#344808;font-size:6.4pt;font-weight:700;white-space:nowrap}
     .vp-badge.muted{background:#e7eae4;color:#4a554c}
-    .vp-link{color:#415604;font-size:7pt;font-weight:700;direction:ltr}
-    .vp-card p{margin:1mm 0 0;color:#414d45;font-size:7.6pt;line-height:1.58}
+    .vp-link{color:#415604;font-size:6.8pt;font-weight:700;direction:ltr}
+    .vp-card p{margin:.8mm 0 0;color:#414d45;font-size:7.3pt;line-height:1.52}
 
-    .p2-cols{display:grid;grid-template-columns:1.08fr .92fr;gap:7mm;flex:1}
-    .comp-block{margin-bottom:3.2mm}
-    .comp-block h3{margin:0 0 1mm;font-size:8.5pt;font-weight:900;color:#111514}
-    .comp-block p{margin:0;color:#414d45;font-size:7.5pt;line-height:1.6}
-    .boundary{margin-top:1.5mm;padding:1.6mm 2.5mm;border-right:2px solid #8fb527;background:#eef2e6;color:#37443a;font-size:7.1pt}
-    .chip-row{display:flex;flex-wrap:wrap;gap:1.4mm;margin-top:1.5mm;direction:ltr;justify-content:flex-end}
-    .chip{padding:.8mm 2.2mm;border:1px solid #cad2c4;border-radius:999px;background:#fff;color:#18201a;font-size:6.9pt;font-weight:700}
-    .chip.ai{background:#111714;border-color:#111714;color:#d9ff52}
+    /* Prominent AI Stack Showcase with Icons */
+    .ai-showcase{padding:2.8mm 3.4mm;margin-bottom:3.8mm;border-radius:2.8mm;background:#0b1014;color:#f2f4f0}
+    .ai-showcase-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2mm}
+    .ai-showcase-head strong{color:#d9ff52;font-size:8.4pt;font-weight:900}
+    .ai-showcase-head span{color:#a8b2ac;font-size:6.8pt}
+    .ai-icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6mm;direction:ltr}
+    .ai-pill{display:flex;align-items:center;gap:1.6mm;padding:1.4mm 2mm;border:1px solid #ffffff1c;border-radius:1.8mm;background:#141a1d}
+    .ai-pill svg{width:3.6mm;height:3.6mm;flex:none;color:#d9ff52}
+    .ai-pill b{display:block;color:#f2f4f0;font-size:7pt;font-weight:700;line-height:1.15}
+    .ai-pill small{display:block;color:#97a29b;font-size:5.6pt;line-height:1.15}
 
-    .edu-entry{padding:1.9mm 0;border-bottom:1px solid #d9dfd5}
+    .p2-cols{display:grid;grid-template-columns:1.08fr .92fr;gap:6.5mm;flex:1}
+    .comp-block{margin-bottom:2.8mm}
+    .comp-block h3{margin:0 0 .8mm;font-size:8.3pt;font-weight:900;color:#111514}
+    .comp-block p{margin:0;color:#414d45;font-size:7.3pt;line-height:1.55}
+    .boundary{margin-top:1.2mm;padding:1.3mm 2.2mm;border-right:2px solid #8fb527;background:#eef2e6;color:#37443a;font-size:6.9pt}
+    .chip-row{display:flex;flex-wrap:wrap;gap:1.3mm;margin-top:1.2mm;direction:ltr;justify-content:flex-end}
+    .chip{padding:.7mm 2mm;border:1px solid #cad2c4;border-radius:999px;background:#fff;color:#18201a;font-size:6.8pt;font-weight:700}
+
+    .edu-entry{padding:1.5mm 0;border-bottom:1px solid #d9dfd5}
     .edu-entry:last-child{border-bottom:0}
     .edu-entry-top{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
-    .edu-entry-top strong{font-size:8.2pt;font-weight:900}
-    .edu-entry-top small{color:#526900;font-size:7pt;font-weight:700;white-space:nowrap}
-    .edu-entry p{margin:.5mm 0 0;color:#4d5950;font-size:7.4pt}
+    .edu-entry-top strong{font-size:8pt;font-weight:900}
+    .edu-entry-top small{color:#526900;font-size:6.8pt;font-weight:700;white-space:nowrap}
+    .edu-entry p{margin:.4mm 0 0;color:#4d5950;font-size:7.2pt}
 
-    .cta-bar{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:2.8mm 4mm;border-radius:2.5mm;background:#0b1014;color:#f2f4f0;font-size:7.7pt}
+    .cta-bar{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:2.4mm 3.8mm;border-radius:2.4mm;background:#0b1014;color:#f2f4f0;font-size:7.5pt}
     .cta-bar a{color:#d9ff52;font-weight:700;text-decoration:none;direction:ltr}
 
     .screen-tools{display:none}
@@ -109,9 +130,9 @@
       body{padding:10px}
       .page{width:100%;height:auto}
       .cv-hero,.p2-head,.cta-bar{flex-direction:column;align-items:flex-start}
-      .pillars,.process-grid,.p2-cols{grid-template-columns:1fr}
+      .pillars,.process-grid,.p2-cols,.ai-icon-grid,.p1-ai-grid{grid-template-columns:1fr}
       .vp-card{grid-template-columns:1fr}
-      .vp-thumb{width:100%;height:34mm}
+      .vp-thumb{width:100%;height:32mm}
     }
     @media print{.screen-tools{display:none}}
   </style>
@@ -126,7 +147,7 @@
   <article class="page">
     <header class="cv-hero">
       <div>
-        <div class="cv-hero-kicker">کارگردانی هنری · سیستم‌های بصری · طراحی محصول دیجیتال</div>
+        <div class="cv-hero-kicker">کارگردانی هنری · سیستم‌های بصری · طراحی محصول دیجیتال · تسلط بر AI</div>
         <h1>امیرعلی حسنی</h1>
         <div class="cv-hero-role">طراح گرافیک ارشد | هویت بصری، کمپین‌های تبلیغاتی و رابط‌های دیجیتال</div>
         <div class="cv-contact">
@@ -144,13 +165,13 @@
     <div class="pillars">
       <div class="pillar"><strong>حدود ۸ سال تجربه</strong><span>برند، تبلیغات و چاپ</span></div>
       <div class="pillar"><strong>هویت بصری و کمپین</strong><span>توسعه Key Visual و سیستم برند</span></div>
-      <div class="pillar"><strong>AI + Art Direction</strong><span>ایده‌پردازی و کنترل کیفیت انسانی</span></div>
+      <div class="pillar"><strong>تسلط بر مدل‌های AI</strong><span>ChatGPT · Claude · Gemini · Midjourney</span></div>
       <div class="pillar"><strong>دیجیتال و چاپی</strong><span>از چاپ نشر تا محصول RTL</span></div>
     </div>
 
     <div class="page-body">
       <h2 class="sec-title">خلاصهٔ حرفه‌ای <span>پروفایل</span></h2>
-      <p class="summary-text">طراح گرافیک با حدود ۸ سال سابقهٔ تخصصی در توسعهٔ هویت بصری، کارگردانی هنری کمپین‌ها، سیستم‌های تبلیغات دیجیتال، طراحی چاپی و تحریریه و موشن کوتاه. در کنار تسلط بر اصول تایپوگرافی، گرید، سلسله‌مراتب بصری و کنترل کیفیت نهایی، از ابزارهای هوش مصنوعی مولد به‌شکل ساختاریافته برای شتاب دادن به ایده‌پردازی و نمونه‌سازی — با نظارت و اصلاح کامل انسانی — بهره می‌برم. رویکرد کاری من تلفیق دقت بصری با تفکر سیستماتیک و محصول‌محور است؛ از تحلیل بریف تا اجرای نهایی در رسانه‌های چاپی، دیجیتال و تجربه‌های تعاملی راست‌به‌چپ.</p>
+      <p class="summary-text">طراح گرافیک با حدود ۸ سال سابقهٔ تخصصی در توسعهٔ هویت بصری، کارگردانی هنری کمپین‌ها، سیستم‌های تبلیغات دیجیتال، طراحی چاپی و تحریریه و موشن کوتاه. در کنار تسلط بر تایپوگرافی، گرید، سلسله‌مراتب بصری و کنترل کیفیت نهایی، از ابزارها و مدل‌های پیشرفتهٔ هوش مصنوعی — از جمله <strong>ChatGPT، Claude، Gemini، Antigravity و Grok</strong> در ایده‌پردازی و نمونه‌سازی تا <strong>Midjourney، Nano Banana، Seedance، Runway و Kling</strong> در تولید تصویر و ویدیو — به‌شکل ساختاریافته با کنترل و پرداخت کامل انسانی در نرم‌افزارهای Adobe بهره می‌برم.</p>
 
       <h2 class="sec-title">تجربهٔ کاری <span>۱۳۹۷ — اکنون</span></h2>
       <div class="timeline">
@@ -190,12 +211,33 @@
         </div>
       </div>
 
-      <h2 class="sec-title">رویکرد اجرایی و فرایند طراحی <span>ترکیب AI و کارگردانی هنری</span></h2>
-      <div class="process-grid">
-        <div class="process-card"><b>۰۱</b><h4>تحلیل و جهت‌گیری</h4><p>بررسی بریف، تدوین مودبورد و تعریف مسیر هنری متناسب با مخاطب و رسانه.</p></div>
-        <div class="process-card"><b>۰۲</b><h4>کانسپت و نمونه‌سازی</h4><p>ایده‌پردازی و خلق نسخه‌های اولیه با ترکیب طراحی دستی و ابزارهای AI.</p></div>
-        <div class="process-card"><b>۰۳</b><h4>اجرا و پرداخت تخصصی</h4><p>اصلاح ترکیب‌بندی، گرید، نور و تایپوگرافی فارسی در نرم‌افزارهای تخصصی.</p></div>
-        <div class="process-card"><b>۰۴</b><h4>کنترل کیفیت و تحویل</h4><p>بازبینی انطباق با هویت برند و آماده‌سازی فنی برای چاپ یا رسانهٔ دیجیتال.</p></div>
+      <section class="p1-ai-strip" aria-label="تسلط بر مدل‌های هوش مصنوعی">
+        <div class="p1-ai-head">
+          <strong>تسلط بر مدل‌ها و ابزارهای AI (در ایده، تصویر، ویدیو و نمونه‌سازی)</strong>
+          <span>۱۰ ابزار تخصصی + پرداخت نهایی در Adobe</span>
+        </div>
+        <div class="p1-ai-grid">
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.65A4.5 4.5 0 0 1 20.5 11a4.5 4.5 0 0 1-1.9 5.95A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.1-2.65A4.5 4.5 0 0 1 3.5 13a4.5 4.5 0 0 1 1.9-5.95A4.5 4.5 0 0 1 12 3Z"/><polygon points="12 8.5 15 10.25 15 13.75 12 15.5 9 13.75 9 10.25"/></svg><div><b>ChatGPT</b><small>GPT Models</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg><div><b>Claude</b><small>Anthropic</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C12 7.5 16.5 12 22 12c-5.5 0-10 4.5-10 10 0-5.5-4.5-10-10-10 5.5 0 10-4.5 10-10Z"/></svg><div><b>Gemini</b><small>Google AI</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 12 4l8 15"/><path d="M7.5 14h9"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Antigravity</b><small>Agentic IDE</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m7 17 10-10"/><path d="M15 9.5V15h-5.5"/></svg><div><b>Grok</b><small>xAI Models</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 5-9 8-12 1.5 4 4.5 7 8 10"/><path d="M3 19.5c4-1 13-1 18 0"/><path d="M12 5v11"/></svg><div><b>Midjourney</b><small>Image Gen</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17c5 1 10.5-3 12-10-1.5 1-3 1.5-4.5 1.5-1.5 4.5-4.5 6.5-7.5 8.5Z"/><path d="M18 7l1.5-2"/></svg><div><b>Nano Banana</b><small>Gemini Image</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14c1.5-3 3.5-3 5 0s3.5 3 5 0"/></svg><div><b>Seedance</b><small>Video Gen</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg><div><b>Runway</b><small>Gen Video</small></div></div>
+          <div class="p1-ai-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v16"/><path d="M18 5 9.5 12 18 19"/><circle cx="18" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg><div><b>Kling</b><small>Video Motion</small></div></div>
+        </div>
+      </section>
+
+      <div class="workflow-block">
+        <h2 class="sec-title">رویکرد اجرایی و فرایند طراحی <span>ترکیب AI و کارگردانی هنری</span></h2>
+        <div class="process-grid">
+          <div class="process-card"><b>۰۱</b><h4>تحلیل و جهت‌گیری</h4><p>بررسی بریف، تدوین مودبورد و تعریف مسیر هنری متناسب با مخاطب و رسانه.</p></div>
+          <div class="process-card"><b>۰۲</b><h4>کانسپت و نمونه‌سازی AI</h4><p>ایده‌پردازی و تست کانسپت با مدل‌های زبانی، تصویری و ویدیویی AI.</p></div>
+          <div class="process-card"><b>۰۳</b><h4>اجرا و پرداخت تخصصی</h4><p>اصلاح ترکیب‌بندی، گرید، نور و تایپوگرافی فارسی در نرم‌افزارهای تخصصی.</p></div>
+          <div class="process-card"><b>۰۴</b><h4>کنترل کیفیت و تحویل</h4><p>بازبینی انطباق با هویت برند و آماده‌سازی فنی برای چاپ یا رسانهٔ دیجیتال.</p></div>
+        </div>
       </div>
     </div>
 
@@ -208,9 +250,7 @@
   <!-- Page 2 -->
   <article class="page">
     <header class="p2-head">
-      <div>
-        <h1>کمپین‌ها، محصولات دیجیتال و پروژه‌های منتخب</h1>
-      </div>
+      <div><h1>کمپین‌ها، محصولات دیجیتال و ابزارهای AI</h1></div>
       <span>امیرعلی حسنی · ۱۴۰۵</span>
     </header>
 
@@ -272,6 +312,56 @@
         </div>
       </div>
 
+      <!-- AI Tools Showcase with Vector Icons -->
+      <section class="ai-showcase" aria-label="تسلط بر ابزارها و مدل‌های هوش مصنوعی">
+        <div class="ai-showcase-head">
+          <strong>تسلط عملی بر مدل‌ها و ابزارهای هوش مصنوعی (AI Stack)</strong>
+          <span>مدل‌های زبانی، ایجنتی، تصویرسازی و تولید ویدیو</span>
+        </div>
+        <div class="ai-icon-grid">
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4.5 4.5 0 0 1 4.1 2.65A4.5 4.5 0 0 1 20.5 11a4.5 4.5 0 0 1-1.9 5.95A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.1-2.65A4.5 4.5 0 0 1 3.5 13a4.5 4.5 0 0 1 1.9-5.95A4.5 4.5 0 0 1 12 3Z"/><polygon points="12 8.5 15 10.25 15 13.75 12 15.5 9 13.75 9 10.25"/></svg>
+            <div><b>ChatGPT</b><small>GPT Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+            <div><b>Claude</b><small>Anthropic Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C12 7.5 16.5 12 22 12c-5.5 0-10 4.5-10 10 0-5.5-4.5-10-10-10 5.5 0 10-4.5 10-10Z"/></svg>
+            <div><b>Gemini</b><small>Google Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19 12 4l8 15"/><path d="M7.5 14h9"/><circle cx="12" cy="4" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <div><b>Antigravity</b><small>Agentic IDE</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m7 17 10-10"/><path d="M15 9.5V15h-5.5"/></svg>
+            <div><b>Grok</b><small>xAI Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4 0 5-9 8-12 1.5 4 4.5 7 8 10"/><path d="M3 19.5c4-1 13-1 18 0"/><path d="M12 5v11"/></svg>
+            <div><b>Midjourney</b><small>Image Models</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17c5 1 10.5-3 12-10-1.5 1-3 1.5-4.5 1.5-1.5 4.5-4.5 6.5-7.5 8.5Z"/><path d="M18 7l1.5-2"/></svg>
+            <div><b>Nano Banana</b><small>Gemini Image</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14c1.5-3 3.5-3 5 0s3.5 3 5 0"/></svg>
+            <div><b>Seedance</b><small>Video Gen</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><polygon points="10 9.5 15.5 12 10 14.5" fill="currentColor" stroke="none"/></svg>
+            <div><b>Runway</b><small>Gen Video</small></div>
+          </div>
+          <div class="ai-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4v16"/><path d="M18 5 9.5 12 18 19"/><circle cx="18" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <div><b>Kling</b><small>Video Motion</small></div>
+          </div>
+        </div>
+      </section>
+
       <div class="p2-cols">
         <div>
           <h2 class="sec-title">شایستگی‌ها و ابزارها <span>مهارت‌های فنی</span></h2>
@@ -281,19 +371,13 @@
           </div>
           <div class="comp-block">
             <h3>طراحی محصول دیجیتال و وب</h3>
-            <p>رابط‌های تعاملی فارسی و جریان‌های RTL · نمونه‌سازی سریع به کمک هوش مصنوعی (AI-assisted Prototyping) · طراحی و پیاده‌سازی وب‌سایت با وردپرس</p>
+            <p>رابط‌های تعاملی فارسی و جریان‌های RTL · نمونه‌سازی سریع به کمک هوش مصنوعی و Antigravity · طراحی و پیاده‌سازی وب‌سایت با وردپرس</p>
             <div class="boundary">مرز تخصصی: تمرکز فنی بر طراحی بصری، نمونه‌سازی محصول و وردپرس است و نه مهندسی نرم‌افزار رسمی.</div>
           </div>
-          <div class="comp-block">
+          <div class="comp-block" style="margin-bottom:0">
             <h3>نرم‌افزارهای تخصصی</h3>
             <div class="chip-row">
               <span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">After Effects</span><span class="chip">Premiere Pro</span><span class="chip">WordPress</span>
-            </div>
-          </div>
-          <div class="comp-block" style="margin-bottom:0">
-            <h3>ابزارهای هوش مصنوعی مولد</h3>
-            <div class="chip-row">
-              <span class="chip ai">ChatGPT</span><span class="chip ai">Gemini</span><span class="chip ai">Grok</span><span class="chip ai">Midjourney</span><span class="chip ai">Nano Banana</span><span class="chip ai">Seedance</span><span class="chip ai">Runway</span><span class="chip ai">Kling</span>
             </div>
           </div>
         </div>
@@ -308,27 +392,22 @@
             <div class="edu-entry-top"><strong>کارشناسی فناوری اطلاعات</strong><small>۱۴۰۱ — ۱۴۰۳</small></div>
             <p>مؤسسه آموزش عالی آزاد انفورماتیک ایران</p>
           </div>
-          <div class="edu-entry" style="margin-bottom:4mm">
+          <div class="edu-entry" style="margin-bottom:3mm">
             <div class="edu-entry-top"><strong>کاردانی فناوری اطلاعات</strong><small>۱۳۹۹ — ۱۴۰۱</small></div>
             <p>دانشگاه علمی کاربردی آموزش و صنایع ایران</p>
           </div>
 
-          <h2 class="sec-title">دوره‌ها و گواهی‌ها <span>آموزش تخصصی</span></h2>
+          <h2 class="sec-title">دوره‌ها، گواهی‌ها و زبان <span>تخصصی</span></h2>
           <div class="edu-entry">
-            <div class="edu-entry-top"><strong>Adobe Photoshop</strong><small>۱۳۹۸</small></div>
-            <p>آموزش‌های تخصصی دانشگاه صنعتی شریف</p>
+            <div class="edu-entry-top"><strong>Adobe Photoshop</strong><small>دانشگاه صنعتی شریف · ۱۳۹۸</small></div>
           </div>
           <div class="edu-entry">
-            <div class="edu-entry-top"><strong>طراحی وب</strong><small>۱۴۰۱</small></div>
-            <p>سماتک</p>
+            <div class="edu-entry-top"><strong>طراحی وب</strong><small>سماتک · ۱۴۰۱</small></div>
           </div>
-          <div class="edu-entry" style="margin-bottom:4mm">
-            <div class="edu-entry-top"><strong>Network+</strong><small>۱۴۰۳</small></div>
-            <p>سماتک</p>
+          <div class="edu-entry">
+            <div class="edu-entry-top"><strong>Network+</strong><small>سماتک · ۱۴۰۳</small></div>
           </div>
-
-          <h2 class="sec-title">زبان <span>مهارت زبانی</span></h2>
-          <p style="margin:0;color:#2f3933;font-size:8pt;font-weight:700">فارسی (زبان مادری) · انگلیسی (سطح B1)</p>
+          <p style="margin:2mm 0 0;color:#2f3933;font-size:7.6pt;font-weight:700">زبان: فارسی (زبان مادری) · انگلیسی (سطح B1)</p>
         </div>
       </div>
 
