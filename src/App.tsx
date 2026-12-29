@@ -15,18 +15,22 @@ import {
   Mail,
   Maximize2,
   Menu,
+  Phone,
   Play,
   Send,
   X,
 } from 'lucide-react'
 import {
-  aiWorkflow,
-  capabilities,
+  aiTools,
+  certificates,
+  designSoftware,
   education,
   experience,
+  highlightPillars,
   projectCategories,
   projects,
-  toolStack,
+  resumeProducts,
+  workflowSteps,
   type Project,
   type ProjectCategoryKey,
 } from './projects'
@@ -49,10 +53,10 @@ function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.45, delay, ease: 'easeOut' }}
+      viewport={{ once: true, amount: 0.04 }}
+      transition={{ duration: 0.42, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -61,7 +65,7 @@ function Reveal({
 
 function Progress() {
   const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 110, damping: 30 })
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 32 })
   return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
 }
 
@@ -74,11 +78,10 @@ function Header() {
   }, [open])
 
   const links = [
-    ['درباره من', '#about'],
-    ['حوزه‌های کار', '#services'],
     ['نمونه‌کارها', '#work'],
-    ['ابزار و فرایند', '#skills'],
-    ['سوابق', '#resume'],
+    ['فرایند کار', '#workflow'],
+    ['رزومه', '#resume'],
+    ['درباره من', '#about'],
     ['تماس', '#contact'],
   ]
 
@@ -101,7 +104,7 @@ function Header() {
       </nav>
 
       <a className="header-resume" href="/resume-print.html" target="_blank" rel="noreferrer">
-        <Download size={16} /> نسخهٔ چاپی رزومه
+        <Download size={15} /> رزومهٔ چاپی / PDF
       </a>
 
       <button
@@ -125,7 +128,12 @@ function Header() {
             </a>
           ))}
         </nav>
-        <a href="mailto:amiralihassani69@gmail.com">amiralihassani69@gmail.com</a>
+        <div className="mobile-footer-contacts">
+          <a href="mailto:amiralihassani69@gmail.com">amiralihassani69@gmail.com</a>
+          <a href="tel:+989397971164" dir="ltr">
+            +98 939 797 1164
+          </a>
+        </div>
       </div>
     </header>
   )
@@ -135,49 +143,39 @@ function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -28])
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -24])
 
   return (
     <section className="hero" id="top" ref={heroRef}>
       <Header />
-      <div className="hero-rings" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
 
       <div className="hero-grid wrap">
         <div className="hero-copy">
           <Reveal>
             <p className="eyebrow">
-              <span className="live-dot" /> طراح گرافیک، کمپین و محصول دیجیتال
+              <span className="live-dot" /> کارگردانی هنری · سیستم‌های بصری · طراحی محصول دیجیتال
             </p>
           </Reveal>
-          <Reveal delay={0.05}>
+          <Reveal delay={0.04}>
             <h1>
               سلام،
               <br />
               <span>امیرعلی‌ام.</span>
             </h1>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.08}>
             <p className="hero-description">
-              طراحم و کارم تبدیل ایده‌ها به تصویرهایی‌ه که سریع دیده بشن و پیامشون رو درست برسونن. از کمپین و محتوای
-              برند تا طراحی رابط محصول، کنار تیم‌های استارتاپی کار می‌کنم.
+              طراحم و کارم تبدیل ایده‌ها به تصویرهایی‌ه که سریع دیده بشن و پیامشون رو درست برسونن. از هویت بصری و
+              کمپین تا طراحی رابط محصول، کنار تیم‌های استارتاپی کار می‌کنم.
             </p>
           </Reveal>
-          <Reveal className="hero-actions" delay={0.15}>
+          <Reveal className="hero-actions" delay={0.12}>
             <a className="primary-button" href="#work">
-              دیدن پروژه‌ها <ArrowDownLeft size={18} />
+              دیدن نمونه‌کارها <ArrowDownLeft size={17} />
             </a>
             <a className="outline-button" href="/resume-print.html" target="_blank" rel="noreferrer">
-              مشاهده و چاپ رزومه <Download size={17} />
+              مشاهده و ذخیرهٔ PDF رزومه <Download size={16} />
             </a>
-          </Reveal>
-          <Reveal className="hero-footnote" delay={0.2}>
-            <span>طراحی گرافیک و کمپین</span>
-            <span>محتوای برند و موشن</span>
-            <span>طراحی رابط فارسی (RTL)</span>
           </Reveal>
         </div>
 
@@ -189,148 +187,22 @@ function Hero() {
                 src="/amirali-portrait-cutout.webp"
                 alt="پرترهٔ امیرعلی حسنی"
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
-                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
+                transition={{ duration: 0.65, ease: 'easeOut' }}
               />
             </div>
           </motion.div>
-          <div className="hero-visual-note">طراح گرافیک و محصول</div>
         </div>
       </div>
 
-      <a className="scroll-hint" href="#about">
-        ادامهٔ صفحه <ArrowDownLeft size={16} />
-      </a>
-    </section>
-  )
-}
-
-function Marquee() {
-  const words = [
-    'طراحی کمپین و لندینگ',
-    'بنرهای استور و تبلیغات',
-    'محتوای شبکه‌های اجتماعی',
-    'ویدیو و موشن‌گرافیک',
-    'رابط کاربری فارسی',
-    'جریان کار با AI',
-  ]
-  return (
-    <div className="marquee" aria-label="حوزه‌های فعالیت">
-      <div className="marquee-track">
-        {[...words, ...words].map((word, i) => (
-          <span key={`${word}-${i}`}>
-            <i />
-            {word}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function Meta({ number, label, light = false }: { number: string; label: string; light?: boolean }) {
-  return (
-    <div className={`section-meta ${light ? 'dark-meta' : ''}`}>
-      <span>{number}</span>
-      {label}
-    </div>
-  )
-}
-
-function About() {
-  const quickFacts = [
-    { label: 'شروع فعالیت حرفه‌ای', value: 'مهر ۱۳۹۷ — کتاب امیر' },
-    { label: 'موقعیت فعلی', value: 'طراح گرافیک در کرفس (از بهمن ۱۴۰۳)' },
-    { label: 'مسیر تحصیلی', value: 'دانشجوی کارشناسی ارشد مدیریت فناوری' },
-  ]
-
-  return (
-    <section className="about section-dark" id="about">
-      <div className="wrap">
-        <Meta number="۰۱" label="درباره من" />
-        <div className="about-layout">
-          <div>
-            <Reveal>
-              <h2 className="section-title">
-                از کار چاپی تا
-                <br />
-                <em>کمپین و رابط محصول.</em>
-              </h2>
-            </Reveal>
-            <div className="about-facts">
-              {quickFacts.map((fact) => (
-                <div className="about-fact" key={fact.label}>
-                  <span>{fact.label}</span>
-                  <strong>{fact.value}</strong>
-                </div>
-              ))}
+      <div className="pillars-bar">
+        <div className="wrap pillars-grid">
+          {highlightPillars.map((pillar) => (
+            <div className="pillar-item" key={pillar.label}>
+              <strong>{pillar.label}</strong>
+              <span>{pillar.detail}</span>
             </div>
-          </div>
-
-          <Reveal className="about-copy">
-            <p>
-              توی طراحی دو تا چیز برام از همه مهم‌تره: پیام توی همون چند ثانیهٔ اول گرفته بشه و خروجی نهایی توی
-              جزئیات — از تایپوگرافی فارسی تا کادربندی و رنگ — دقیق و تمیز باشه.
-            </p>
-            <p>
-              کار با تیم‌های محتوا و مارکتینگ یادم داده با ددلاین‌های سریع کمپین راحت باشم و از ایده تا فایل نهایی
-              انتشار پای کار بمونم. کنار ابزارهای اصلی طراحی، از AI هم برای اتود سریع، ساخت رفرنس و تست ایده کمک
-              می‌گیرم؛ ولی ترکیب‌بندی، تایپوگرافی و پرداخت نهایی رو همیشه دستی جمع می‌کنم.
-            </p>
-            <a className="text-link" href="#resume">
-              بیشتر دربارهٔ مسیرم <ArrowUpLeft size={18} />
-            </a>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Capabilities({ onFilterWork }: { onFilterWork: (category: Exclude<ProjectCategoryKey, 'all'>) => void }) {
-  return (
-    <section className="services section-light" id="services">
-      <div className="wrap">
-        <Meta number="۰۲" label="حوزه‌های تخصصی" light />
-        <div className="split-heading">
-          <Reveal>
-            <h2 className="section-title">
-              روی چه چیزهایی
-              <br />
-              کار می‌کنم.
-            </h2>
-          </Reveal>
-          <p>
-            بسته به نیاز تیم یا پروژه، از ایده‌پردازی بصری و طراحی کمپین تا تولید محتوای روزمره، موشن و طراحی رابط
-            فارسی همراه کار هستم.
-          </p>
-        </div>
-
-        <div className="capability-grid">
-          {capabilities.map((item) => (
-            <Reveal className="capability-card" key={item.n}>
-              <div className="capability-head">
-                <span className="capability-number">{item.n}</span>
-                <h3>{item.title}</h3>
-              </div>
-              <p>{item.text}</p>
-              <ul className="capability-deliverables">
-                {item.deliverables.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className="capability-jump"
-                onClick={() => {
-                  onFilterWork(item.filterKey)
-                  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-                }}
-              >
-                دیدن نمونه‌های مرتبط <ArrowDownLeft size={16} />
-              </button>
-            </Reveal>
           ))}
         </div>
       </div>
@@ -351,46 +223,68 @@ function getMediaSummary(project: Project) {
 }
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
-  const second = project.media.find((item) => item.type === 'image' && item.src !== project.cover)
-  const secondPoster =
-    second?.src ?? project.media.find((item) => item.type === 'video' && item.poster && item.poster !== project.cover)?.poster
   const videoCount = project.media.filter((item) => item.type === 'video').length
+  const frames = project.previewFrames.slice(0, project.featured ? 4 : 3)
+  const isSingle = frames.length === 1
 
   return (
-    <article className="project-card" style={{ '--project-accent': project.accent } as CSSProperties}>
-      <div className={`project-image ${project.shape}`}>
-        <img className="cover-backdrop" src={project.cover} alt="" aria-hidden="true" loading="lazy" />
-        {secondPoster && <img className="cover-secondary" src={secondPoster} alt="" aria-hidden="true" loading="lazy" />}
-        <img className="cover-primary" src={project.cover} alt={project.coverAlt} loading="lazy" />
-        <div className="project-badges">
-          <span>{project.category}</span>
-          {project.status && <span className="status-badge">{project.status}</span>}
-          {videoCount > 0 && (
-            <span className="video-badge">
-              <Play size={12} fill="currentColor" /> {toPersianNumber(videoCount)} ویدیو
-            </span>
-          )}
-        </div>
-        <b aria-hidden="true">{toPersianNumber(index + 1, true)}</b>
-      </div>
-
-      <div className="project-info">
-        <div className="project-topline">
-          <span>{toPersianNumber(index + 1, true)}</span>
-          <span>
-            {project.period} · {getMediaSummary(project)}
-          </span>
-        </div>
-        <h3>{project.title}</h3>
-        <p>{project.summary}</p>
-        <div className="project-card-tags">
-          {project.tools.map((tool) => (
-            <span key={tool}>{tool}</span>
+    <article
+      className={`gallery-card ${project.featured ? 'is-featured' : ''}`}
+      style={{ '--project-accent': project.accent } as CSSProperties}
+    >
+      <button type="button" className="gallery-stage-btn" onClick={onOpen} aria-label={`باز کردن ${project.title}`}>
+        <div className={`gallery-stage ${isSingle ? 'single-frame' : `multi-${frames.length}`} ${project.shape}`}>
+          {frames.map((src, i) => (
+            <div className="stage-frame" key={`${project.id}-frame-${i}`}>
+              <img
+                src={src}
+                alt={i === 0 ? project.coverAlt : `${project.title} — پیش‌نمایش ${toPersianNumber(i + 1)}`}
+                loading={index < 3 && i === 0 ? 'eager' : 'lazy'}
+              />
+            </div>
           ))}
         </div>
-        <button type="button" onClick={onOpen}>
-          {videoCount > 0 ? 'تماشای ویدیوها و بررسی پروژه' : 'بررسی کامل پروژه'} <ArrowUpLeft size={18} />
-        </button>
+
+        {videoCount > 0 && (
+          <span className="stage-video-pill">
+            <Play size={12} fill="currentColor" /> {toPersianNumber(videoCount)} ویدیو قابل پخش
+          </span>
+        )}
+      </button>
+
+      <div className="gallery-meta">
+        <div className="gallery-topline">
+          <div className="gallery-kicker">
+            <span className="gallery-index">{toPersianNumber(index + 1, true)}</span>
+            <span>{project.category}</span>
+            <span>· {project.period}</span>
+          </div>
+          {project.status && <span className="gallery-status">{project.status}</span>}
+        </div>
+
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+
+        {project.featured && project.metrics && (
+          <div className="featured-metrics">
+            {project.metrics.map((m) => (
+              <div key={m.label}>
+                <b>{m.value}</b>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="gallery-footer">
+          <div className="gallery-tags">
+            <span>{getMediaSummary(project)}</span>
+            {project.externalLabel && <span dir="ltr">{project.externalLabel}</span>}
+          </div>
+          <button type="button" className="gallery-open-btn" onClick={onOpen}>
+            {videoCount > 0 ? 'مشاهده و پخش ویدیوها' : 'باز کردن پروژه'} <ArrowUpLeft size={16} />
+          </button>
+        </div>
       </div>
     </article>
   )
@@ -405,74 +299,40 @@ function Projects({
   onFilterChange: (next: ProjectCategoryKey) => void
   onOpen: (project: Project, list: Project[]) => void
 }) {
-  const [expanded, setExpanded] = useState(true)
-  const [active, setActive] = useState(0)
-  const rail = useRef<HTMLDivElement>(null)
+  const [stripMode, setStripMode] = useState(false)
 
   const filtered = useMemo(
     () => (filter === 'all' ? projects : projects.filter((project) => project.categories.includes(filter))),
     [filter],
   )
 
-  useEffect(() => {
-    setActive(0)
-    if (rail.current) rail.current.scrollTo({ left: 0 })
-  }, [filter])
-
-  const move = (offset: number) => {
-    if (filtered.length === 0) return
-    const next = (active + offset + filtered.length) % filtered.length
-    const card = rail.current?.children.item(next) as HTMLElement | null
-    card?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' })
-    setActive(next)
-  }
-
-  const onScroll = () => {
-    if (!rail.current || expanded) return
-    const bounds = rail.current.getBoundingClientRect()
-    let nearest = 0
-    let distance = Infinity
-    Array.from(rail.current.children).forEach((child, i) => {
-      const d = Math.abs((child as HTMLElement).getBoundingClientRect().right - bounds.right)
-      if (d < distance) {
-        distance = d
-        nearest = i
-      }
-    })
-    setActive(nearest)
-  }
-
   return (
-    <section className="projects section-light" id="work">
+    <section className="section-block" id="work">
       <div className="wrap">
-        <Meta number="۰۳" label="نمونه‌کارها و پروژه‌ها" light />
-        <div className="split-heading projects-heading">
-          <Reveal>
-            <h2 className="section-title">
-              نمونه‌کارهای
-              <br />
-              منتخب.
-            </h2>
-          </Reveal>
-          <p>
-            پروژه‌ها بر اساس نوع کار دسته‌بندی شدن؛ از کمپین ۳۶۰ درجه و لندینگ یلدای کرفس تا ویدیو و موشن‌گرافیک،
-            بنرهای استور، محتوای سوشال و محصولات در حال توسعه. روی هر کارت بزن تا تمام فایل‌ها و ویدیوهاش رو ببینی.
+        <div className="section-head">
+          <div>
+            <span className="section-kicker">۰۱ / آثار منتخب</span>
+            <h2>پورتفولیوی طراحی و محصول</h2>
+          </div>
+          <p className="section-lead">
+            نمایش مستقیم کارها بدون قاب‌های شلوغ؛ روی هر پروژه بزن تا تمام اسلایدها، توضیحات و ویدیوهای قابل پخش رو
+            ببینی.
           </p>
         </div>
 
-        <div className="project-toolbar">
-          <div className="project-filters" role="group" aria-label="فیلتر دسته‌بندی پروژه‌ها">
+        <div className="work-toolbar">
+          <div className="filter-row" role="group" aria-label="فیلتر دسته‌بندی نمونه‌کارها">
             {projectCategories.map((cat) => {
               const key = cat.key
               const count =
                 key === 'all' ? projects.length : projects.filter((p) => p.categories.includes(key)).length
               return (
                 <button
-                  key={cat.key}
+                  key={key}
                   type="button"
-                  className={`filter-pill ${filter === cat.key ? 'active' : ''}`}
-                  aria-pressed={filter === cat.key}
-                  onClick={() => onFilterChange(cat.key)}
+                  className={`filter-chip ${filter === key ? 'active' : ''}`}
+                  aria-pressed={filter === key}
+                  onClick={() => onFilterChange(key)}
                 >
                   {cat.label}
                   <small>{toPersianNumber(count, true)}</small>
@@ -481,33 +341,18 @@ function Projects({
             })}
           </div>
 
-          <div className="project-controls">
-            {!expanded && filtered.length > 1 && (
-              <>
-                <button type="button" onClick={() => move(-1)} aria-label="پروژهٔ قبلی">
-                  <ChevronRight />
-                </button>
-                <span aria-live="polite">
-                  {toPersianNumber(active + 1, true)} / {toPersianNumber(filtered.length, true)}
-                </span>
-                <button type="button" onClick={() => move(1)} aria-label="پروژهٔ بعدی">
-                  <ChevronLeft />
-                </button>
-              </>
-            )}
-            <button
-              className="all-projects"
-              type="button"
-              onClick={() => setExpanded(!expanded)}
-              aria-expanded={expanded}
-            >
-              <LayoutGrid size={17} />
-              {expanded ? 'نمای اسلایدی' : 'نمایش شبکه‌ای'}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="view-toggle"
+            onClick={() => setStripMode(!stripMode)}
+            aria-expanded={!stripMode}
+          >
+            <LayoutGrid size={15} />
+            {stripMode ? 'نمای گالری' : 'نمای اسلایدی'}
+          </button>
         </div>
 
-        <div ref={rail} onScroll={onScroll} className={`project-rail ${expanded ? 'expanded' : ''}`}>
+        <div className={`gallery-grid ${stripMode ? 'strip-mode' : ''}`}>
           {filtered.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} onOpen={() => onOpen(project, filtered)} />
           ))}
@@ -517,123 +362,254 @@ function Projects({
   )
 }
 
-function Skills() {
+function Workflow() {
+  const [activeStep, setActiveStep] = useState(0)
+
   return (
-    <section className="skills section-dark" id="skills">
+    <section className="section-block section-surface" id="workflow">
       <div className="wrap">
-        <Meta number="۰۴" label="ابزارها و روش کار" />
-        <div className="skills-header">
-          <Reveal>
-            <h2 className="section-title">
-              ابزارهای اصلی و
-              <br />
-              <em>جریان کار.</em>
-            </h2>
-          </Reveal>
-          <Reveal>
-            <p className="skills-intro">
-              به‌جای درصدهای نمایشی، ابزارها رو بر اساس نقشی که توی خروجی واقعی کارها دارن چیدم؛ از فایل‌های چاپ و
-              سوشال تا موشن و طراحی رابط فارسی.
-            </p>
-          </Reveal>
+        <div className="section-head">
+          <div>
+            <span className="section-kicker">۰۲ / رویکرد اجرایی</span>
+            <h2>مسیر کار از بریف تا تحویل</h2>
+          </div>
+          <p className="section-lead">
+            جریان کاری ترکیبی برای رسیدن سریع‌تر به جهت‌گیری بصری درست، با اتکا به کارگردانی هنری و کنترل کیفیت
+            انسانی در خروجی نهایی.
+          </p>
         </div>
 
-        <div className="tool-matrix">
-          {toolStack.map((item, i) => (
-            <Reveal className="tool-card" key={item.area} delay={i * 0.04}>
-              <div className="tool-card-top">
-                <h3>{item.area}</h3>
-                <span dir="ltr">{item.tools}</span>
+        <div className="workflow-grid">
+          {workflowSteps.map((step, i) => (
+            <button
+              key={step.n}
+              type="button"
+              className={`workflow-card ${activeStep === i ? 'is-active' : ''}`}
+              onClick={() => setActiveStep(i)}
+              onMouseEnter={() => setActiveStep(i)}
+            >
+              <div className="workflow-top">
+                <span>{step.n}</span>
+                <small>{step.output}</small>
               </div>
-              <p>{item.context}</p>
-            </Reveal>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </button>
           ))}
         </div>
-
-        <Reveal className="ai-panel">
-          <div className="ai-panel-copy">
-            <p className="ai-eyebrow">نقش هوش مصنوعی در جریان کار</p>
-            <h3>ابزار کمکی برای اتود و تست ایده، نه جایگزین طراحی.</h3>
-            <p>
-              توی مرحلهٔ اول از ابزارهای AI برای بررسی ایده‌ها، ساخت رفرنس نوری و تست حرکت کمک می‌گیرم؛ ولی چیدمان،
-              تایپوگرافی فارسی، ویرایش لایه‌ای توی فتوشاپ و ایلوستریتور و خروجی نهایی رو همیشه دستی جمع می‌کنم.
-            </p>
-          </div>
-          <div className="ai-tool-groups">
-            {aiWorkflow.map((row) => (
-              <div className="ai-tool-row" key={row.stage}>
-                <span>{row.stage}</span>
-                <strong dir="ltr">{row.tools}</strong>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   )
 }
 
-function Resume() {
+function Resume({ onOpenProjectById }: { onOpenProjectById: (id: string) => void }) {
+  const [tab, setTab] = useState<'timeline' | 'products' | 'skills'>('timeline')
+
+  const tabs: { id: 'timeline' | 'products' | 'skills'; label: string }[] = [
+    { id: 'timeline', label: 'سوابق کاری و تحصیلات' },
+    { id: 'products', label: 'محصولات و پروژه‌های کلیدی' },
+    { id: 'skills', label: 'شایستگی‌ها، ابزارها و AI' },
+  ]
+
+  const projectLinkMap: Record<string, string> = {
+    'افسانهٔ گنج یلدا — کرفس ۱۴۰۵': 'karafs-yalda',
+    'ریتم (Rhythm) — اپلیکیشن اندرویدی': 'rhythm-banners',
+    'جاگیر (Jagir) — تقویم و رزرو جلسه': 'jagir',
+  }
+
   return (
-    <section className="resume section-light" id="resume">
+    <section className="section-block" id="resume">
       <div className="wrap">
-        <Meta number="۰۵" label="سوابق و تحصیلات" light />
-        <div className="split-heading resume-heading">
-          <Reveal>
-            <h2 className="section-title">
-              مسیر کاری و
-              <br />
-              تحصیلات.
-            </h2>
-          </Reveal>
-          <p>
-            ترکیب بیش از هفت سال تجربهٔ عملی توی طراحی گرافیک و کمپین، کنار تحصیلات فناوری اطلاعات و ارشد مدیریت
-            فناوری.
-          </p>
-        </div>
-
-        <div className="resume-grid">
-          <section className="resume-panel" aria-labelledby="experience-title">
-            <div className="resume-panel-heading">
-              <span>۰۱ / EXPERIENCE</span>
-              <h3 id="experience-title">تجربهٔ کاری</h3>
-              <p>مسیر همکاری با مجموعه‌ها، تیم‌های محتوا و پروژه‌های مستقل.</p>
-            </div>
-            {experience.map((item) => (
-              <Reveal className="resume-item" key={`${item.place}-${item.period}`}>
-                <time>{item.period}</time>
-                <div>
-                  <h4>{item.role}</h4>
-                  <strong>{item.place}</strong>
-                  <p>{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-
-          <section className="resume-panel education-panel" aria-labelledby="education-title">
-            <div className="resume-panel-heading">
-              <span>۰۲ / EDUCATION</span>
-              <h3 id="education-title">تحصیلات</h3>
-              <p>پایهٔ فنی و مدیریتی در کنار تجربهٔ طراحی.</p>
-            </div>
-            {education.map((item) => (
-              <Reveal className="resume-item education-item" key={item.title}>
-                <time>{item.period}</time>
-                <div>
-                  <h4>{item.title}</h4>
-                  <p>{item.place}</p>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-        </div>
-
-        <div className="resume-actions">
-          <p>اگه دنبال نسخهٔ قابل چاپ یا فایل PDF رزومه هستی، می‌تونی نسخهٔ دوصفحه‌ایش رو باز کنی و ذخیره بگیری.</p>
-          <a className="resume-download" href="/resume-print.html" target="_blank" rel="noreferrer">
-            مشاهده و ذخیرهٔ PDF رزومه <Download size={18} />
+        <div className="section-head">
+          <div>
+            <span className="section-kicker">۰۳ / رزومه و مسیر حرفه‌ای</span>
+            <h2>تجربه، محصولات و مهارت‌ها</h2>
+          </div>
+          <a className="primary-button" href="/resume-print.html" target="_blank" rel="noreferrer">
+            مشاهده و دانلود PDF رزومه <Download size={16} />
           </a>
+        </div>
+
+        <div className="resume-tablist" role="tablist" aria-label="بخش‌های رزومه">
+          {tabs.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={`tab-${item.id}`}
+              aria-selected={tab === item.id}
+              className="resume-tab"
+              onClick={() => setTab(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-timeline" hidden={tab !== 'timeline'}>
+          <div className="resume-columns">
+            <section className="resume-col" aria-labelledby="exp-heading">
+              <div className="resume-col-head">
+                <h3 id="exp-heading">تجربهٔ کاری</h3>
+                <span>۱۳۹۷ تا اکنون</span>
+              </div>
+              <div className="timeline-list">
+                {experience.map((item) => (
+                  <article className="timeline-card" key={`${item.place}-${item.period}`}>
+                    <div className="timeline-header">
+                      <div>
+                        <h4>{item.role}</h4>
+                        <strong>{item.place}</strong>
+                      </div>
+                      <time>{item.period}</time>
+                    </div>
+                    <ul>
+                      {item.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-col" aria-labelledby="edu-heading">
+              <div className="resume-col-head">
+                <h3 id="edu-heading">تحصیلات، دوره‌ها و زبان</h3>
+                <span>دانشگاهی و تخصصی</span>
+              </div>
+
+              <div className="edu-stack">
+                {education.map((item) => (
+                  <article className="edu-card" key={item.title}>
+                    <time>{item.period}</time>
+                    <div>
+                      <h4>{item.title}</h4>
+                      <p>{item.place}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="cert-box">
+                <h4>دوره‌ها و گواهی‌ها</h4>
+                <div className="cert-list">
+                  {certificates.map((c) => (
+                    <div className="cert-item" key={c.title}>
+                      <div>
+                        <strong>{c.title}</strong>
+                        <span>{c.place}</span>
+                      </div>
+                      <time>{c.year}</time>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lang-box">
+                <span>زبان‌ها</span>
+                <strong>فارسی (زبان مادری) · انگلیسی (سطح B1)</strong>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-products" hidden={tab !== 'products'}>
+          <div className="products-resume-grid">
+            {resumeProducts.map((prod) => {
+              const targetId = projectLinkMap[prod.title]
+              return (
+                <article className="product-resume-card" key={prod.title}>
+                  <div className="product-resume-top">
+                    <span className="gallery-status">{prod.status}</span>
+                    {prod.linkLabel && (
+                      <span className="product-domain" dir="ltr">
+                        {prod.linkLabel}
+                      </span>
+                    )}
+                  </div>
+                  <h3>{prod.title}</h3>
+                  <p>{prod.text}</p>
+                  {targetId && (
+                    <button type="button" className="gallery-open-btn" onClick={() => onOpenProjectById(targetId)}>
+                      دیدن نمونه‌کار در پورتفولیو <ArrowUpLeft size={15} />
+                    </button>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-skills" hidden={tab !== 'skills'}>
+          <div className="skills-resume-grid">
+            <article className="skill-cluster">
+              <h3>کارگردانی هنری و طراحی گرافیک</h3>
+              <p>
+                توسعهٔ هویت بصری و برندینگ · Key Visual و سیستم‌های کمپین چندفرمتی · تبلیغات دیجیتال (Google Ads) ·
+                تایپوگرافی و سیستم گرید · طراحی چاپی، تحریریه و کنترل کیفیت چاپ (Prepress QC) · موشن کوتاه و تدوین
+              </p>
+            </article>
+
+            <article className="skill-cluster">
+              <h3>طراحی محصول دیجیتال و وب</h3>
+              <p>
+                رابط‌های تعاملی فارسی و جریان‌های RTL · نمونه‌سازی سریع به کمک هوش مصنوعی (AI-assisted Prototyping) ·
+                طراحی و پیاده‌سازی وب‌سایت با وردپرس
+              </p>
+              <span className="skill-boundary">
+                مرز تخصصی: تمرکز فنی روی طراحی بصری، نمونه‌سازی محصول و وردپرس است، نه مهندسی نرم‌افزار رسمی.
+              </span>
+            </article>
+
+            <article className="skill-cluster">
+              <h3>نرم‌افزارهای تخصصی</h3>
+              <div className="pill-cloud" dir="ltr">
+                {designSoftware.map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
+            </article>
+
+            <article className="skill-cluster">
+              <h3>ابزارهای هوش مصنوعی مولد</h3>
+              <div className="pill-cloud ai-cloud" dir="ltr">
+                {aiTools.map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section className="section-block section-surface" id="about">
+      <div className="wrap about-split">
+        <div>
+          <span className="section-kicker">۰۴ / درباره من</span>
+          <h2>
+            تلفیق دقت بصری
+            <br />
+            <em>با نگاه محصول‌محور.</em>
+          </h2>
+        </div>
+
+        <div className="about-text">
+          <p>
+            حدود هشت سال‌ه توی طراحی گرافیک، توسعهٔ هویت بصری، کارگردانی هنری کمپین‌ها، تبلیغات دیجیتال، چاپ و موشن
+            کوتاه کار می‌کنم. برام مهمه چیزی که طراحی می‌شه فقط قشنگ نباشه؛ توی رسانهٔ هدف خوانا باشه و دقیق کارش رو
+            انجام بده.
+          </p>
+          <p>
+            کنار تسلط روی تایپوگرافی، گرید و استانداردهای چاپ و دیجیتال، از ابزارهای AI به‌صورت ساختاریافته برای
+            شتاب دادن به ایده‌پردازی و تست کانسپت استفاده می‌کنم؛ ولی انتخاب، ویرایش توی نرم‌افزارهای تخصصی و کنترل
+            کیفیت نهایی همیشه با نگاه انسانی خودمه.
+          </p>
         </div>
       </div>
     </section>
@@ -641,73 +617,91 @@ function Resume() {
 }
 
 function Contact() {
-  const [copied, setCopied] = useState(false)
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null)
   const email = 'amiralihassani69@gmail.com'
+  const phone = '+98 939 797 1164'
 
-  const copyEmail = async () => {
+  const copyValue = async (value: string, field: 'email' | 'phone') => {
     try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
+      await navigator.clipboard.writeText(value)
+      setCopiedField(field)
+      window.setTimeout(() => setCopiedField(null), 2200)
     } catch {
-      window.location.href = `mailto:${email}`
+      window.location.href = field === 'email' ? `mailto:${email}` : 'tel:+989397971164'
     }
   }
 
   return (
-    <footer className="contact section-dark" id="contact">
+    <footer className="contact-footer" id="contact">
       <div className="wrap">
-        <Meta number="۰۶" label="راه‌های ارتباطی" />
-        <div className="contact-layout">
-          <Reveal>
-            <p className="eyebrow">تماس و همکاری</p>
-            <h2 className="section-title">
-              برای همکاری یا پروژهٔ جدید
+        <div className="contact-top">
+          <div>
+            <span className="section-kicker">۰۵ / ارتباط</span>
+            <h2>
+              برای پروژه یا همکاری
               <br />
               <em>در تماس باشیم.</em>
             </h2>
-          </Reveal>
-          <Reveal className="contact-copy">
+          </div>
+
+          <div className="contact-actions-col">
             <p>
-              اگه روی کمپین، محتوای بصری برند یا طراحی رابط یک محصول کار می‌کنی و دنبال یک طراح هستی، از ایمیل، تلگرام
-              یا لینکدین بهم پیام بده.
+              اگه دنبال طراحی کمپین، هویت بصری، محتوای برند یا طراحی رابط یک محصول فارسی هستی، از هر کدوم از راه‌های
+              زیر راحت‌تری پیام بده.
             </p>
-            <div className="contact-buttons">
+            <div className="contact-btn-row">
               <a className="primary-button" href={`mailto:${email}`}>
-                ارسال ایمیل <ArrowUpLeft size={18} />
+                ارسال ایمیل <ArrowUpLeft size={16} />
               </a>
-              <button type="button" className="outline-button" onClick={copyEmail}>
-                {copied ? (
+              <button type="button" className="outline-button" onClick={() => copyValue(email, 'email')}>
+                {copiedField === 'email' ? (
                   <>
-                    کپی شد <Check size={17} />
+                    ایمیل کپی شد <Check size={15} />
                   </>
                 ) : (
                   <>
-                    کپی آدرس ایمیل <Copy size={16} />
+                    کپی ایمیل <Copy size={15} />
+                  </>
+                )}
+              </button>
+              <button type="button" className="outline-button" onClick={() => copyValue(phone, 'phone')}>
+                {copiedField === 'phone' ? (
+                  <>
+                    شماره کپی شد <Check size={15} />
+                  </>
+                ) : (
+                  <>
+                    کپی شماره تماس <Phone size={15} />
                   </>
                 )}
               </button>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        <div className="footer-links">
+        <div className="contact-links-bar">
           <a href={`mailto:${email}`}>
-            <Mail size={18} />
+            <Mail size={16} />
             <span dir="ltr">{email}</span>
           </a>
+          <a href="tel:+989397971164">
+            <Phone size={16} />
+            <span dir="ltr">{phone}</span>
+          </a>
           <a href="https://t.me/amirali_ha79" target="_blank" rel="noopener noreferrer">
-            <Send size={18} /> تلگرام (<span dir="ltr">@amirali_ha79</span>)
+            <Send size={16} />
+            تلگرام (<span dir="ltr">@amirali_ha79</span>)
           </a>
           <a href="https://www.linkedin.com/in/amirali-hassani-14981a341/" target="_blank" rel="noopener noreferrer">
-            <Linkedin size={18} /> لینکدین
+            <Linkedin size={16} />
+            لینکدین
           </a>
         </div>
 
         <div className="footer-bottom">
-          <span>© ۱۴۰۵ امیرعلی حسنی</span>
+          <span>© ۱۴۰۵ امیرعلی حسنی · تهران، ایران</span>
           <a href="#top">
-            بازگشت به بالا <ArrowUpLeft size={17} />
+            بازگشت به بالا <ArrowUpLeft size={15} />
           </a>
         </div>
       </div>
@@ -725,8 +719,7 @@ function ProjectModal({
   onNavigate: (direction: -1 | 1) => void
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const bodyRef = useRef<HTMLDivElement>(null)
-  const [zoomedSrc, setZoomedSrc] = useState<string | null>(null)
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
   const [mediaFilter, setMediaFilter] = useState<'all' | 'image' | 'video'>('all')
 
   const pauseAllVideos = () => {
@@ -738,19 +731,18 @@ function ProjectModal({
     if (!dialog) return
 
     if (project) {
-      setZoomedSrc(null)
+      setLightboxIdx(null)
       setMediaFilter('all')
       pauseAllVideos()
       if (!dialog.open) dialog.showModal()
       dialog.scrollTop = 0
-      if (bodyRef.current) bodyRef.current.scrollTop = 0
     } else {
       pauseAllVideos()
       if (dialog.open) dialog.close()
     }
   }, [project])
 
-  // Fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
+  // Safari/older fallback for closedby="any"
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
@@ -780,6 +772,22 @@ function ProjectModal({
     }
   }, [])
 
+  const imageItems = useMemo(
+    () => (project ? project.media.filter((item) => item.type === 'image') : []),
+    [project],
+  )
+
+  useEffect(() => {
+    if (lightboxIdx === null || imageItems.length === 0) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % imageItems.length))
+      if (e.key === 'ArrowRight')
+        setLightboxIdx((prev) => (prev === null ? null : (prev - 1 + imageItems.length) % imageItems.length))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightboxIdx, imageItems.length])
+
   const mediaStats = useMemo(() => {
     if (!project) return { images: 0, videos: 0 }
     return {
@@ -798,8 +806,15 @@ function ProjectModal({
       ref={dialogRef}
       className="project-modal"
       aria-labelledby={project ? 'modal-project-title' : undefined}
+      onCancel={(e) => {
+        if (lightboxIdx !== null) {
+          e.preventDefault()
+          setLightboxIdx(null)
+        }
+      }}
       onClose={() => {
         pauseAllVideos()
+        setLightboxIdx(null)
         onClose()
       }}
       {...({ closedby: 'any' } as Record<string, string>)}
@@ -812,14 +827,19 @@ function ProjectModal({
                 {project.category} · {project.period}
               </span>
               {project.status && <span className="modal-status">{project.status}</span>}
+              {project.externalLabel && (
+                <span className="modal-domain" dir="ltr">
+                  {project.externalLabel}
+                </span>
+              )}
             </div>
 
             <div className="modal-actions">
               <button type="button" className="modal-nav-btn" onClick={() => onNavigate(-1)} aria-label="پروژهٔ قبلی">
-                <ChevronRight size={17} /> قبلی
+                <ChevronRight size={16} /> قبلی
               </button>
               <button type="button" className="modal-nav-btn" onClick={() => onNavigate(1)} aria-label="پروژهٔ بعدی">
-                بعدی <ChevronLeft size={17} />
+                بعدی <ChevronLeft size={16} />
               </button>
               <button
                 type="button"
@@ -827,19 +847,19 @@ function ProjectModal({
                 onClick={() => dialogRef.current?.close()}
                 aria-label="بستن جزئیات پروژه"
               >
-                <X size={18} />
+                <X size={17} />
               </button>
             </div>
           </div>
 
-          <div className="modal-body" ref={bodyRef}>
+          <div className="modal-body">
             <div className="modal-intro">
               <h1 id="modal-project-title">{project.title}</h1>
               <p>{project.story}</p>
 
               {project.metrics && project.metrics.length > 0 && (
                 <div className="modal-metrics" aria-label="آمار ثبت‌شدهٔ کمپین">
-                  <strong>گزارش عملکرد ثبت‌شده</strong>
+                  <strong>نتایج ثبت‌شده (گزارش کمپین)</strong>
                   <div className="modal-metrics-grid">
                     {project.metrics.map((metric) => (
                       <div key={metric.label} className="modal-metric-item">
@@ -852,7 +872,7 @@ function ProjectModal({
               )}
 
               <div className="modal-block">
-                <strong>نقش من در پروژه</strong>
+                <strong>مسئولیت من</strong>
                 <p>{project.contribution}</p>
               </div>
 
@@ -866,7 +886,7 @@ function ProjectModal({
               </div>
 
               <div className="modal-block">
-                <strong>ابزارها و برچسب‌ها</strong>
+                <strong>ابزارها و حوزه‌ها</strong>
                 <div className="modal-tags">
                   {project.tools.map((tool) => (
                     <span className="tool-tag" key={tool}>
@@ -909,18 +929,15 @@ function ProjectModal({
 
               <div className={`modal-gallery ${project.shape}`}>
                 {visibleMedia.map((item, i) => {
-                  const isZoomed = zoomedSrc === item.src
+                  const imgIndex = item.type === 'image' ? imageItems.findIndex((im) => im.src === item.src) : -1
                   return (
-                    <figure
-                      key={`${item.src}-${i}`}
-                      className={`${isZoomed ? 'is-zoomed' : ''} ${item.type === 'video' ? 'is-video' : ''}`}
-                    >
+                    <figure key={`${item.src}-${i}`} className={item.type === 'video' ? 'is-video' : ''}>
                       {item.type === 'image' ? (
                         <button
                           type="button"
                           className="gallery-zoom-btn"
-                          onClick={() => setZoomedSrc(isZoomed ? null : item.src)}
-                          aria-label={isZoomed ? 'کوچک‌نمایی تصویر' : 'بزرگ‌نمایی تصویر'}
+                          onClick={() => setLightboxIdx(imgIndex >= 0 ? imgIndex : 0)}
+                          aria-label={`بزرگ‌نمایی ${item.alt}`}
                         >
                           <img src={item.src} alt={item.alt} loading={i > 3 ? 'lazy' : 'eager'} />
                           <span className="zoom-hint" aria-hidden="true">
@@ -941,7 +958,7 @@ function ProjectModal({
                             {...(i > 1 ? ({ loading: 'lazy' } as Record<string, string>) : {})}
                           />
                           <span>
-                            <Play size={13} fill="currentColor" />
+                            <Play size={12} fill="currentColor" />
                             {item.duration ? `ویدیو · ${item.duration}` : 'ویدیو'}
                           </span>
                         </div>
@@ -953,6 +970,46 @@ function ProjectModal({
               </div>
             </div>
           </div>
+
+          {lightboxIdx !== null && imageItems[lightboxIdx] && (
+            <div
+              className="lightbox-overlay"
+              role="region"
+              aria-label="نمایش تمام‌صفحهٔ تصویر"
+              onMouseDown={(e) => {
+                if (e.target === e.currentTarget) setLightboxIdx(null)
+              }}
+            >
+              <div className="lightbox-bar">
+                <span>
+                  {toPersianNumber(lightboxIdx + 1, true)} / {toPersianNumber(imageItems.length, true)} —{' '}
+                  {imageItems[lightboxIdx].alt}
+                </span>
+                <button type="button" onClick={() => setLightboxIdx(null)} aria-label="بستن نمایش تمام‌صفحه">
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="lightbox-stage">
+                <button
+                  type="button"
+                  className="lightbox-arrow"
+                  onClick={() => setLightboxIdx((lightboxIdx - 1 + imageItems.length) % imageItems.length)}
+                  aria-label="تصویر قبلی"
+                >
+                  <ChevronRight size={22} />
+                </button>
+                <img src={imageItems[lightboxIdx].src} alt={imageItems[lightboxIdx].alt} />
+                <button
+                  type="button"
+                  className="lightbox-arrow"
+                  onClick={() => setLightboxIdx((lightboxIdx + 1) % imageItems.length)}
+                  aria-label="تصویر بعدی"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+              </div>
+            </div>
+          )}
         </>
       )}
     </dialog>
@@ -971,21 +1028,24 @@ export default function App() {
     setSelected({ project: list[nextIndex], list })
   }
 
+  const openProjectById = (id: string) => {
+    const found = projects.find((p) => p.id === id)
+    if (found) setSelected({ project: found, list: projects })
+  }
+
   return (
     <>
       <Progress />
       <main>
         <Hero />
-        <Marquee />
-        <About />
-        <Capabilities onFilterWork={(cat) => setFilter(cat)} />
         <Projects
           filter={filter}
           onFilterChange={setFilter}
           onOpen={(project, list) => setSelected({ project, list })}
         />
-        <Skills />
-        <Resume />
+        <Workflow />
+        <Resume onOpenProjectById={openProjectById} />
+        <About />
         <Contact />
       </main>
       <ProjectModal
