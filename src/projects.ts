@@ -175,8 +175,13 @@ export const projects: Project[] = [
       },
       {
         type: 'image',
-        src: '/work/yalda-profile.webp',
-        alt: 'پروفایل بازیکن — شمارشگر معکوس، وضعیت قرعه‌کشی طلا و تخفیف ۷۵٪ اشتراک',
+        src: '/work/yalda-draw-active.webp',
+        alt: 'پروفایل بازیکن — شمارشگر معکوس، وضعیت قرعه‌کشی آویز طلا و شانس‌های دعوت',
+      },
+      {
+        type: 'image',
+        src: '/work/yalda-discount.webp',
+        alt: 'پنل دریافت کد هدیهٔ ۷۵٪ تخفیف اشتراک کرفس از پروفایل',
       },
     ],
   },
